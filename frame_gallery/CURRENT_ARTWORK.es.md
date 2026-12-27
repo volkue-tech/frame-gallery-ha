@@ -1,4 +1,11 @@
-# Obra actual y modo opcional en segundo plano
+# Archivo · hasta b19 · Obra actual y modo opcional en segundo plano
+
+> **Último envío** — La vista previa, el título y el artista corresponden al último envío correcto. No siguen la presentación del televisor. Si tu script ya usa `hassio.app_stdin`, deja activado `background_mode`. La aplicación esperará una orden de envío. La antigua tarjeta en directo queda en pausa. Para instalaciones nuevas, sigue la guía estándar.
+>
+> [Instalación](SETUP.es.md)
+
+<details>
+<summary>Archivo · hasta b19</summary>
 
 > **0.1.0b19 — confirmación opcional de obras sin cambios (D-247/D-250/D-252).** NUEVO: `confirm_current_artwork`, experimental y desactivado por defecto; requiere segundo plano y la entidad Samsung existente `resume_state_entity`. Solo una sesión Art verificada y autorizada por separado puede confirmar modo/ID en la MISMA conexión, como máximo cuatro GET por minuto. Sin conexión nueva, permiso de inicio/recuperación, órdenes de imagen/encendido/modo ni reintentos ciegos. Las lecturas válidas conservan artista/título/vista previa aún recientes. Apagado/menú/reposo, datos HA/pruebas/reloj obsoletos o fallos cierran la sesión. Sigue el límite de ocho horas; tras desconexión hace falta otra autorización independiente. Antiguo `current_state_refresh` y consulta inicial siguen suspendidos. `standby_resume` b18 sigue separado/desactivado: observar 30 s apagado y 10 s encendido reciente estable, máximo seis intentos/hora separados 60 s. Las lecturas pueden afectar firmware o reposo; no hay garantía de no despertar. Tarjetas/scripts/datos/permisos compatibles. [Pruebas y límites b19](https://github.com/volkue-tech/frame-gallery-ha/blob/main/BETA19_VALIDATION.md).
 
@@ -206,5 +213,7 @@ leyenda artificialmente actualizada.
 Los ID guardados son correspondencias históricas, no comprobación continua de píxeles. No se puede descartar una reutilización externa no observada de un ID. Una comparación inicial contradictoria bloquea la leyenda guardada. Sin garantía general de firmware ni de no despertar el TV (D-235).
 
 El sensor es un estado publicado por la app, no una integración registrada. Puede faltar tras reiniciar Core. Los datos caducados/pausados ocultan el título. Para volver al modo de una ejecución, desactive el modo, reinicie y restaure el script original. No borre historial ni identidades para forzar una conexión.
+
+</details>
 
 </details>

@@ -5,47 +5,13 @@ from __future__ import annotations
 from dataclasses import replace
 
 import pytest
-from tests.unit.config.test_options import _parse
 from tests.unit.observer.test_events import SEEN, Rig
 
-from frame_gallery.config.options import ConfigError
 from frame_gallery.observer.event_backend import EventBackend
 from frame_gallery.observer.model import Evidence, Observation, Status
 from frame_gallery.observer.stream import SLIDESHOW_POLICY, Change, EventPolicy
 
 POLICY = replace(SLIDESHOW_POLICY, state_refresh=True, art_only_refresh=True)
-
-
-@pytest.mark.parametrize("flag", [None, False, True])
-def test_new_flag_and_required_existing_setup(flag: bool | None) -> None:
-    options = _parse(
-        background_mode=True,
-        resume_state_entity="remote.frame",
-        current_state_refresh=True,
-        confirm_current_artwork=flag,
-    )
-    assert options.confirm_current_artwork is (flag is True)
-    assert not _parse(current_state_refresh=True, standby_resume=True).confirm_current_artwork
-
-
-@pytest.mark.parametrize("missing", ["background", "entity", "bad_entity"])
-def test_required_stop_setup_is_never_inferred(missing: str) -> None:
-    with pytest.raises(ConfigError):
-        _parse(
-            background_mode=missing != "background",
-            confirm_current_artwork=True,
-            resume_state_entity=None
-            if missing == "entity"
-            else "sensor.watts"
-            if missing == "bad_entity"
-            else "remote.frame",
-        )
-
-
-@pytest.mark.parametrize("flag", [1, 0, "true", [], {}])
-def test_no_boolean_coercion(flag: object) -> None:
-    with pytest.raises(ConfigError):
-        _parse(confirm_current_artwork=flag)
 
 
 @pytest.mark.parametrize("flag", [1, None, "true"])

@@ -59,10 +59,6 @@ class Options:
     loading_timer: str | None = None
     artwork_info_helper: str | None = None
     background_mode: bool = False
-    current_state_refresh: bool = False
-    resume_state_entity: str | None = None
-    standby_resume: bool = False
-    confirm_current_artwork: bool = False
 
     def helper_for(self, field: FilterField) -> str | None:
         for helper_field, entity_id in self.helpers:
@@ -84,8 +80,8 @@ HELPER_OPTION_NAMES: Final = tuple(option for _, option in _HELPER_OPTIONS)
 """The names of the five helper options, ``source_helper`` first."""
 
 TIMER_ENTITY_ID: Final = re.compile(r"timer\.[a-z0-9_]{1,64}", re.ASCII)
-ARTWORK_INFO_ENTITY_ID: Final = re.compile(r"input_text\.[a-z0-9_]{1,64}", re.ASCII)
 RESUME_ENTITY_ID: Final = re.compile(r"(?:media_player|remote)\.[a-z0-9_]{1,64}", re.ASCII)
+ARTWORK_INFO_ENTITY_ID: Final = re.compile(r"input_text\.[a-z0-9_]{1,64}", re.ASCII)
 
 
 def loading_timer(value: object) -> str | None:
@@ -264,30 +260,7 @@ def parse_options(
     landscape_only = _flag("landscape_only", raw.get("landscape_only"), issues, default=True)
     strict_tv_format = _flag("strict_tv_format", raw.get("strict_tv_format"), issues, default=True)
     background_mode = _flag("background_mode", raw.get("background_mode"), issues, default=False)
-    current_state_refresh = _flag(
-        "current_state_refresh", raw.get("current_state_refresh"), issues, default=False
-    )
-    standby_resume = _flag("standby_resume", raw.get("standby_resume"), issues, default=False)
-    confirm_current = _flag(
-        "confirm_current_artwork", raw.get("confirm_current_artwork"), issues, default=False
-    )
-    resume_entity = raw.get("resume_state_entity")
-    if resume_entity in (None, ""):
-        resume_entity = None
-    elif not isinstance(resume_entity, str) or RESUME_ENTITY_ID.fullmatch(resume_entity) is None:
-        issues.append(
-            ConfigIssue(
-                "resume_state_entity", "Use your existing Samsung media_player or remote entity ID."
-            )
-        )
-        resume_entity = None
-    if confirm_current and (not background_mode or not resume_entity):
-        issues.append(
-            ConfigIssue(
-                "confirm_current_artwork",
-                "Requires background mode and an existing Samsung status entity.",
-            )
-        )
+    # D-255: saved observation options are inert, including partial upgrades.
     fit_mode = _fit_mode(raw.get("fit_mode"), issues)
     background = _background(raw.get("background_color"), issues)
     helpers = _helpers(raw, issues)
@@ -331,8 +304,4 @@ def parse_options(
         loading_timer=timer,
         artwork_info_helper=info_helper,
         background_mode=background_mode,
-        current_state_refresh=current_state_refresh,
-        resume_state_entity=resume_entity,
-        standby_resume=standby_resume,
-        confirm_current_artwork=confirm_current,
     )

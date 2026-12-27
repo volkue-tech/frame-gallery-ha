@@ -92,10 +92,6 @@ def schema() -> dict[str, Value]:
         "loading_timer": r"match(^timer\.[a-z0-9_]{1,64}$)?",
         "artwork_info_helper": r"match(^input_text\.[a-z0-9_]{1,64}$)?",
         "background_mode": "bool?",
-        "standby_resume": "bool?",
-        "confirm_current_artwork": "bool?",
-        "current_state_refresh": "bool?",
-        "resume_state_entity": r"match(^(?:media_player|remote)\.[a-z0-9_]{1,64}$)?",
     }
 
 
@@ -905,392 +901,46 @@ def translations(language: str = "en") -> dict[str, Value]:
     texts = dict(texts)
     texts["background_mode"] = {
         "en": (
-            "Background mode (experimental, optional)",
+            "Compatibility for existing send scripts",
             (
-                "Off by default. Passive current-artwork events after a fresh explicit send; "
-                "update the send script once. Safety hold: no automatic startup/wake "
-                "connections or minute reads, even with saved opt-ins. Upload associations "
-                "are saved with this mode off too. A connection can still have firmware side "
-                "effects; no general no-wake guarantee. No extra helper, integration or "
-                "permissions."
+                "Leave off for the standard card. Keep on if your script uses hassio.app_stdin. "
+                "The app then waits for a send command at startup. Live artwork tracking has "
+                "been retired."
             ),
         ),
         "de": (
-            "Hintergrundmodus (experimentell, optional)",
+            "Kompatibilität für bestehende Versandskripte",
             (
-                "Standardmäßig aus. Passive Kunstwerk-Ereignisse nach frischem ausdrücklichem "
-                "Bildversand; Sende-Script einmal aktualisieren. Sicherheitsbremse: keine "
-                "automatischen Start-/Aufwach-Verbindungen oder Minutenabfragen, auch bei "
-                "gespeicherter Freigabe. Bildzuordnungen werden auch ohne diesen Modus "
-                "gespeichert. Verbindungen können Firmware-Nebenwirkungen haben; keine "
-                "allgemeine Nichtaufweck-Garantie. Keine zusätzlichen Helfer, Integrationen "
-                "oder Rechte."
+                "Für die Standardkarte ausgeschaltet lassen. Eingeschaltet lassen, wenn dein "
+                "Skript hassio.app_stdin verwendet. Die App wartet dann beim Start auf einen "
+                "Versandauftrag. Der Live-Abgleich entfällt."
             ),
         ),
         "fr": (
-            "Mode arrière-plan (expérimental, facultatif)",
+            "Compatibilité avec les scripts d'envoi existants",
             (
-                "Désactivé par défaut. Événements passifs après un nouvel envoi explicite ; "
-                "mettre à jour le script une fois. Mesure de sécurité : aucune connexion "
-                "automatique au démarrage/réveil ni lecture périodique, même avec les options "
-                "enregistrées. Les associations sont aussi enregistrées sans ce mode. Une "
-                "connexion peut avoir des effets liés au micrologiciel ; aucune garantie "
-                "générale de non-réveil. Aucun assistant, intégration ou privilège "
-                "supplémentaire."
+                "Laissez cette option désactivée pour la carte standard. Gardez-la activée si "
+                "le script utilise hassio.app_stdin. Au démarrage, l'application attend alors "
+                "une commande d'envoi. Le suivi en direct a été retiré."
             ),
         ),
         "es": (
-            "Modo en segundo plano (experimental, opcional)",
+            "Compatibilidad con scripts de envío existentes",
             (
-                "Desactivado por defecto. Eventos pasivos tras un nuevo envío explícito; "
-                "actualice el script una vez. Medida de seguridad: sin conexiones automáticas "
-                "al iniciar/despertar ni consultas periódicas, incluso con opciones "
-                "guardadas. Las asociaciones también se guardan sin este modo. Una conexión "
-                "puede tener efectos del firmware; no se garantiza que nunca despierte el TV. "
-                "Sin ayudantes, integraciones ni permisos adicionales."
+                "Deja esta opción desactivada para la tarjeta estándar. Mantenla activada si tu "
+                "script usa hassio.app_stdin. Así, al inicio la aplicación espera una orden de "
+                "envío. Se ha retirado el seguimiento en directo."
             ),
         ),
         "it": (
-            "Modalità in background (sperimentale, facoltativa)",
+            "Compatibilità con gli script di invio esistenti",
             (
-                "Disattivata per impostazione predefinita. Eventi passivi dopo un nuovo invio "
-                "esplicito; aggiornare lo script una volta. Misura di sicurezza: nessuna "
-                "connessione automatica all'avvio/risveglio né lettura periodica, anche con "
-                "opzioni salvate. Le associazioni sono salvate anche senza questa modalità. "
-                "Una connessione può avere effetti del firmware; nessuna garanzia generale di "
-                "mancato risveglio. Nessun helper, integrazione o privilegio aggiuntivo."
+                "Lascia questa opzione disattivata per la scheda standard. Mantienila attiva se "
+                "lo script usa hassio.app_stdin. All'avvio l'app attenderà un comando di invio. "
+                "Il monitoraggio in tempo reale è stato rimosso."
             ),
         ),
     }[language]
-    texts["current_state_refresh"] = {
-        "en": (
-            "Periodic synchronization (temporarily suspended)",
-            (
-                "Saved for compatibility, but ignored during the safety hold. No scheduled "
-                "mode or image-ID reads. Only passively received, complete slideshow events "
-                "can renew current artwork after the initial post-send proof. Unchanged or "
-                "unconfirmed images can expire; no automatic recovery query."
-            ),
-        ),
-        "de": (
-            "Regelmäßiger Abgleich (vorübergehend gesperrt)",
-            (
-                "Aus Kompatibilitätsgründen gespeichert, während der Sicherheitsbremse aber "
-                "ohne Wirkung. Keine zeitgesteuerten Modus- oder Bild-ID-Abfragen. Nach dem "
-                "ersten Nachweis nach Bildversand erneuern nur passiv empfangene vollständige "
-                "Diashow-Ereignisse die Anzeige. Unveränderte oder unbestätigte Bilder können "
-                "veralten; keine automatische Wiederherstellungsabfrage."
-            ),
-        ),
-        "fr": (
-            "Synchronisation périodique (temporairement suspendue)",
-            (
-                "Valeur conservée pour compatibilité, mais ignorée pendant la mesure de "
-                "sécurité. Aucune lecture programmée du mode ou de l'identifiant. Après la "
-                "preuve initiale suivant un envoi, seuls les événements complets du diaporama "
-                "reçus passivement peuvent actualiser l'œuvre. Une image inchangée ou non "
-                "confirmée peut expirer ; aucune requête de récupération automatique."
-            ),
-        ),
-        "es": (
-            "Sincronización periódica (suspendida temporalmente)",
-            (
-                "Valor conservado por compatibilidad, pero ignorado durante la medida de "
-                "seguridad. Sin consultas programadas del modo o ID. Tras la prueba inicial "
-                "posterior a un envío, solo los eventos completos de diapositivas recibidos "
-                "pasivamente pueden actualizar la obra. Una imagen sin cambios o sin "
-                "confirmar puede caducar; no hay consulta automática de recuperación."
-            ),
-        ),
-        "it": (
-            "Sincronizzazione periodica (temporaneamente sospesa)",
-            (
-                "Valore conservato per compatibilità, ma ignorato durante la misura di "
-                "sicurezza. Nessuna lettura programmata di modalità o ID. Dopo la verifica "
-                "iniziale successiva a un invio, solo gli eventi completi della presentazione "
-                "ricevuti passivamente possono aggiornare l'opera. Le immagini invariate o "
-                "non confermate possono scadere; nessuna richiesta automatica di recupero."
-            ),
-        ),
-    }[language]
-    texts["resume_state_entity"] = {
-        "en": (
-            "Samsung status entity (stop signal only, optional)",
-            (
-                "Leave empty to omit this extra stop signal. An existing Samsung HA "
-                "media_player or remote ID is retained. Off, unknown, unavailable, read "
-                "failure or an observation gap stops the receiver. HA on never starts or "
-                "resumes a TV connection; automatic initial/sleep recovery is suspended. HA "
-                "on is not Art Mode proof. No new helper or special permissions."
-            ),
-        ),
-        "de": (
-            "Samsung-Zustandsentität (nur Stoppsignal, optional)",
-            (
-                "Leer lassen, um dieses zusätzliche Stoppsignal wegzulassen. Eine vorhandene "
-                "Samsung-HA-ID (media_player oder remote) bleibt erhalten. Aus, unbekannt, "
-                "nicht verfügbar, Lesefehler oder Beobachtungslücke stoppt den Empfänger. HA "
-                "an startet oder erneuert niemals eine TV-Verbindung; automatischer "
-                "Start-/Sleep-Wiederanlauf ist gesperrt. HA an beweist keinen Kunstmodus. "
-                "Kein neuer Helfer oder Sonderrechte."
-            ),
-        ),
-        "fr": (
-            "État Samsung (signal d'arrêt uniquement, facultatif)",
-            (
-                "Laisser vide pour omettre ce signal supplémentaire. L'identifiant Samsung HA "
-                "existant (media_player ou remote) reste conservé. Arrêt, inconnu, "
-                "indisponibilité, échec de lecture ou interruption d'observation arrête le "
-                "récepteur. HA marche ne démarre ni ne reprend une connexion TV ; la reprise "
-                "automatique est suspendue. HA marche ne prouve pas le mode Art. Aucun nouvel "
-                "assistant ni privilège spécial."
-            ),
-        ),
-        "es": (
-            "Estado Samsung (solo señal de parada, opcional)",
-            (
-                "Vacío: omite esta señal adicional. Se conserva el ID Samsung HA existente "
-                "(media_player o remote). Apagado, desconocido, no disponible, error de "
-                "lectura o interrupción de observación detiene el receptor. HA encendido "
-                "nunca inicia ni reanuda una conexión TV; la recuperación automática está "
-                "suspendida. HA encendido no demuestra modo Arte. Sin nuevo ayudante ni "
-                "permisos especiales."
-            ),
-        ),
-        "it": (
-            "Stato Samsung (solo segnale di arresto, facoltativo)",
-            (
-                "Vuoto: omette questo segnale aggiuntivo. L'ID Samsung HA esistente "
-                "(media_player o remote) viene conservato. Spento, sconosciuto, non "
-                "disponibile, errore di lettura o interruzione di osservazione arresta il "
-                "ricevitore. HA acceso non avvia né riprende mai una connessione TV; il "
-                "recupero automatico è sospeso. HA acceso non prova la modalità Arte. Nessun "
-                "nuovo helper o privilegio speciale."
-            ),
-        ),
-    }[language]
-    # D-250 is a NEW consent. Old saved settings retain the D-247 hold.
-    label, description, background_description, entity_label, entity_description = {
-        "en": (
-            "Resume after standby (experimental, separate opt-in)",
-            (
-                "OFF by default. Requires Background mode and your existing Samsung status entity. "
-                "After 30 s of continuously observed off and a fresh on stable for 10 s, permit "
-                "one read-only revalidation. Max 6/hour, at least 60 s apart, across restarts. "
-                "No startup read, retries, image/power/mode commands or minute reads. A connection "
-                "itself may affect the TV; no firmware/no-wake guarantee. Old "
-                "saved flags do not enable this."
-            ),
-            (
-                "Off by default. Passive events after a successful explicit send. Safety hold: "
-                "no automatic startup/minute reads. Only the NEW standby_resume opt-in permits "
-                "bounded settled-wake recovery. Update the send script once; no extra rights."
-            ),
-            "Samsung status entity (optional)",
-            (
-                "Existing Samsung media_player or remote ID. Off/unknown/unavailable/errors/gaps "
-                "stop the receiver. Stop signal only without standby_resume. With that NEW opt-in, "
-                "a clean settled off/on edge may grant one read. HA on is not Art Mode proof."
-            ),
-        ),
-        "de": (
-            "Nach Standby fortsetzen (experimentell, separate Freigabe)",
-            (
-                "Standardmäßig AUS. Benötigt Hintergrundmodus und vorhandene "
-                "Samsung-Zustandsentität. "
-                "Nach 30 s durchgehend beobachtetem Aus und frischem, 10 s stabilem An genau ein "
-                "Leseversuch. Max. 6/Stunde, mindestens 60 s Abstand, auch über Neustarts. Kein "
-                "Startabruf, Wiederholungsversuch, Bild-/Power-/Modusbefehl oder Minutenabgleich. "
-                "Schon die Verbindung kann den TV beeinflussen; keine Nichtaufweck-Garantie. "
-                "Alte gespeicherte Schalter aktivieren dies nicht."
-            ),
-            (
-                "Standardmäßig aus. Passive Ereignisse nach erfolgreichem ausdrücklichem Versand. "
-                "Sicherheitsbremse: keine automatischen Start-/Minutenabfragen. Nur die NEUE "
-                "Freigabe standby_resume erlaubt begrenzten Wiederanlauf nach stabilem Aufwachen. "
-                "Sende-Script einmal aktualisieren; keine Sonderrechte."
-            ),
-            "Samsung-Zustandsentität (optional)",
-            (
-                "Vorhandene Samsung-ID (media_player oder remote). Aus/unbekannt/nicht verfügbar, "
-                "Fehler oder Beobachtungslücke stoppen. Ohne standby_resume nur Stoppsignal. "
-                "Mit der NEUEN Freigabe kann ein stabiler frischer Aus/An-Wechsel "
-                "einen Leseversuch "
-                "erlauben. HA an beweist keinen Kunstmodus."
-            ),
-        ),
-        "fr": (
-            "Reprendre après veille (expérimental, accord distinct)",
-            (
-                "Désactivé par défaut. Nécessite le mode arrière-plan et l'entité "
-                "Samsung existante. "
-                "Après 30 s d'arrêt observé sans interruption puis un réveil récent stable 10 s, "
-                "une seule vérification en lecture. Max. 6/h, espacées de 60 s, "
-                "même après redémarrage. "
-                "Aucune lecture initiale/périodique, répétition ou commande "
-                "image/alimentation/mode. "
-                "La connexion peut affecter le téléviseur ; aucune garantie de non-réveil. "
-                "Les anciens réglages ne l'activent pas."
-            ),
-            (
-                "Désactivé par défaut. Événements passifs après envoi explicite réussi. Mesure de "
-                "sécurité : aucune lecture initiale/périodique. Seul le NOUVEL "
-                "accord standby_resume "
-                "permet une reprise limitée après réveil stable. Aucun privilège supplémentaire."
-            ),
-            "Entité d'état Samsung (facultative)",
-            (
-                "ID Samsung existant media_player ou remote. Arrêt/inconnu/indisponibilité/erreur "
-                "ou interruption arrête le récepteur. Sans standby_resume : arrêt uniquement. "
-                "Avec le NOUVEL accord, un arrêt/réveil récent et stable permet une lecture. "
-                "HA marche ne prouve pas le mode Art."
-            ),
-        ),
-        "es": (
-            "Reanudar tras espera (experimental, permiso separado)",
-            (
-                "Desactivado por defecto. Requiere modo en segundo plano y "
-                "entidad Samsung existente. "
-                "Tras 30 s de apagado observado sin interrupciones y un encendido reciente estable "
-                "10 s, permite una lectura. Máx. 6/h, separadas 60 s, incluso tras reinicios. Sin "
-                "lectura inicial/periódica, reintentos ni órdenes de "
-                "imagen/encendido/modo. La conexión "
-                "puede afectar al TV; no se garantiza que no despierte. Los "
-                "ajustes antiguos no lo activan."
-            ),
-            (
-                "Desactivado por defecto. Eventos pasivos tras envío explícito correcto. Medida de "
-                "seguridad: sin lecturas iniciales/periódicas. Solo el NUEVO "
-                "permiso standby_resume "
-                "permite recuperación limitada tras despertar estable. Sin permisos adicionales."
-            ),
-            "Entidad de estado Samsung (opcional)",
-            (
-                "ID Samsung existente media_player o remote. "
-                "Apagado/desconocido/no disponible/error "
-                "o interrupción detiene el receptor. Sin standby_resume: solo señal de parada. "
-                "Con el NUEVO permiso, una transición reciente y estable permite una lectura. "
-                "HA encendido no demuestra modo Arte."
-            ),
-        ),
-        "it": (
-            "Riprendi dopo standby (sperimentale, consenso separato)",
-            (
-                "Disattivato per impostazione predefinita. Richiede modalità in "
-                "background ed entità "
-                "Samsung esistente. Dopo 30 s di spento osservato senza "
-                "interruzioni e un'accensione "
-                "recente stabile 10 s, una sola lettura. Max 6/ora, almeno 60 s "
-                "tra tentativi, anche "
-                "dopo riavvii. Nessuna lettura iniziale/periodica, ripetizione o "
-                "comando immagine/power/"
-                "modalità. La connessione può influire sul TV; nessuna garanzia di non risveglio. "
-                "Le vecchie opzioni non lo attivano."
-            ),
-            (
-                "Disattivato per impostazione predefinita. Eventi passivi dopo "
-                "invio esplicito riuscito. "
-                "Misura di sicurezza: nessuna lettura iniziale/periodica. Solo il NUOVO consenso "
-                "standby_resume permette ripresa limitata dopo risveglio stabile. "
-                "Nessun privilegio extra."
-            ),
-            "Entità di stato Samsung (facoltativa)",
-            (
-                "ID Samsung esistente media_player o remote. "
-                "Spento/sconosciuto/non disponibile/errore "
-                "o interruzione arresta il ricevitore. Senza standby_resume: solo "
-                "segnale di arresto. "
-                "Con il NUOVO consenso, una transizione recente e stabile permette una lettura. "
-                "HA acceso non prova la modalità Arte."
-            ),
-        ),
-    }[language]
-    texts["standby_resume"] = (label, description)
-    texts["background_mode"] = (texts["background_mode"][0], background_description)
-    texts["resume_state_entity"] = (entity_label, entity_description)
-    texts["confirm_current_artwork"] = {
-        "en": (
-            "Confirm unchanged artwork (experimental, separate opt-in)",
-            (
-                "OFF by default. Requires Background mode and your existing Samsung entity. "
-                "Only on an already verified Art connection: one four-GET check/60 s at most. "
-                "No new connection, image/power/mode command or retry. "
-                "Off/menu/standby, HA gaps or "
-                "errors stop it. Old saved flags do not enable this. Reads may affect sleep; "
-                "no physical no-wake guarantee."
-            ),
-        ),
-        "de": (
-            "Unverändertes Kunstwerk bestätigen (experimentell, separate Freigabe)",
-            (
-                "Standardmäßig AUS. Benötigt Hintergrundmodus und vorhandene Samsung-Entität. "
-                "Nur auf bereits bestätigter Art-Verbindung: höchstens eine konsistente Prüfung "
-                "mit vier GETs/60 s. Keine neue Verbindung, Bild-/Power-/Modusbefehle "
-                "oder Wiederholung. "
-                "Aus/Menü/Standby, HA-Lücken oder Fehler stoppen. "
-                "Alte Schalter aktivieren es nicht. "
-                "Lesen kann Schlaf beeinflussen; keine physische Nichtaufweck-Garantie."
-            ),
-        ),
-        "fr": (
-            "Confirmer l'œuvre inchangée (expérimental, accord distinct)",
-            (
-                "Désactivé par défaut. Nécessite arrière-plan et entité Samsung existante. "
-                "Sur la connexion Art déjà vérifiée : quatre GET cohérents au plus/60 s. "
-                "Aucune nouvelle connexion, commande image/alimentation/mode ou répétition. "
-                "Arrêt/menu/veille, interruption HA ou erreur arrête la lecture. Les anciens "
-                "réglages "
-                "ne l'activent pas. La lecture peut affecter le sommeil ; "
-                "aucune garantie de non-réveil."
-            ),
-        ),
-        "es": (
-            "Confirmar obra sin cambios (experimental, permiso separado)",
-            (
-                "Desactivado por defecto. Requiere segundo plano y la entidad Samsung existente. "
-                "Solo en la conexión Arte ya verificada: como máximo cuatro GET coherentes/60 s. "
-                "Sin conexión nueva, órdenes de imagen/encendido/modo ni reintentos. "
-                "Apagado/menú/espera, "
-                "interrupción HA o error detiene la lectura. Los ajustes antiguos no lo activan. "
-                "La lectura puede afectar al sueño; no se garantiza que no despierte."
-            ),
-        ),
-        "it": (
-            "Conferma opera invariata (sperimentale, consenso separato)",
-            (
-                "Disattivato per impostazione predefinita. Richiede background ed entità Samsung "
-                "esistente. Solo sulla connessione Arte già verificata: massimo quattro GET "
-                "coerenti/60 s. Nessuna nuova connessione, comando "
-                "immagine/power/modalità o ripetizione. "
-                "Spento/menu/standby, interruzione HA o errore arresta la lettura. "
-                "Le vecchie opzioni "
-                "non lo attivano. La lettura può influire sul sonno; "
-                "nessuna garanzia di non risveglio."
-            ),
-        ),
-    }[language]
-    explanation = {
-        "en": (" Only NEW confirm_current_artwork allows Art-only same-socket minute checks."),
-        "de": (
-            " Nur die NEUE Freigabe confirm_current_artwork erlaubt Minutenprüfungen "
-            "auf derselben Verbindung."
-        ),
-        "fr": (
-            " Seul le NOUVEL accord confirm_current_artwork permet les vérifications Art "
-            "périodiques sur la même connexion."
-        ),
-        "es": (
-            " Solo el NUEVO permiso confirm_current_artwork permite comprobaciones Arte "
-            "periódicas en la misma conexión."
-        ),
-        "it": (
-            " Solo il NUOVO consenso confirm_current_artwork permette controlli Arte "
-            "periodici sulla stessa connessione."
-        ),
-    }[language]
-    texts["background_mode"] = (texts["background_mode"][0], background_description + explanation)
-    old_label, old_description = texts["current_state_refresh"]
-    texts["current_state_refresh"] = (old_label, old_description + explanation)
     return {
         "configuration": {
             option: {"name": name, "description": description}

@@ -78,62 +78,18 @@ def test_background_mode_is_opt_in(value: bool | None) -> None:
     assert _parse(background_mode=value).background_mode is (value is True)
 
 
-@pytest.mark.parametrize("value", [None, False, True])
-def test_standby_resume_is_new_consent_not_old_flags(value: bool | None) -> None:
-    assert not _parse(
-        background_mode=True, current_state_refresh=True, resume_state_entity="remote.frame"
-    ).standby_resume
-    options = _parse(standby_resume=value)
-    assert options.standby_resume is (value is True)
-    assert not options.background_mode
-    assert options.resume_state_entity is None
-
-
-@pytest.mark.parametrize("value", [0, 1, "true", "false", [], {}])
-def test_standby_resume_never_coerces_values(value: object) -> None:
-    assert _issue(standby_resume=value).option == "standby_resume"
-
-
-@pytest.mark.parametrize("value", [None, False, True])
-def test_current_state_refresh_is_separate_default_off(value: bool | None) -> None:
-    options = _parse(current_state_refresh=value)
-    assert options.current_state_refresh is (value is True)
-    assert not options.background_mode
-
-
-@pytest.mark.parametrize("value", [0, 1, "true", "false", [], {}])
-def test_current_state_refresh_does_not_coerce_values(value: object) -> None:
-    assert _issue(current_state_refresh=value).option == "current_state_refresh"
-
-
-@pytest.mark.parametrize("value", [0, 1, "true", "false", [], {}])
-def test_background_mode_cannot_coerce_values(value: object) -> None:
-    assert _issue(background_mode=value).option == "background_mode"
-
-
-@pytest.mark.parametrize("value", [None, "", "media_player.frame", "remote.frame"])
-def test_resume_entity_is_optional_and_never_enables_background(value: str | None) -> None:
-    options = _parse(resume_state_entity=value)
-    assert options.resume_state_entity == (value or None)
-    assert not options.background_mode
-
-
-@pytest.mark.parametrize(
-    "value",
-    [
-        1,
-        True,
-        [],
-        {},
-        "sensor.frame",
-        "media_player.F",
-        "remote.x/y",
-        " remote.x",
-        "remote." + "x" * 65,
-    ],
-)
-def test_resume_entity_is_a_single_explicit_media_player_or_remote(value: object) -> None:
-    assert _issue(resume_state_entity=value).option == "resume_state_entity"
+@pytest.mark.parametrize("background", [False, True])
+@pytest.mark.parametrize("old", [None, False, True, 1, "invalid", [], {}])
+def test_retired_options_never_authorize_reads_or_break_upgrades(
+    background: bool, old: object
+) -> None:
+    assert _parse(
+        background_mode=background,
+        current_state_refresh=old,
+        standby_resume=old,
+        confirm_current_artwork=old,
+        resume_state_entity=old,
+    ) == _parse(background_mode=background)
 
 
 def test_null_optional_values_take_their_defaults() -> None:

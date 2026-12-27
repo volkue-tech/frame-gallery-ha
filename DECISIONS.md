@@ -1,5 +1,13 @@
 # Decision log
 
+## D-255 — delivery only in the public app
+
+Supersedes public observer opt-ins through D-252. An HA on edge, a last send or a remembered ID cannot prove what is on screen after sleep. Preserve the existing one-shot and explicit stdin delivery contracts, per-device associations, last-send helpers and previews. Remove automatic observations, revalidation and reconnect from public dispatch. Never turn a saved service start into a send. Preserve the legacy owned sensor as paused for script compatibility.
+
+## D-256 — beta 0.1.0b20
+
+Distribute only the delivery candidate after exact-source verification and native validation on both supported architectures. Preserve historical modules and offline tests for regression analysis. No new privileges, dashboard changes, live TV validation or automatic migration.
+
 ## D-253 — green-gated personal b19 publication, 2026-10-24
 
 The user explicitly authorizes native ARM/Intel checks and publication of D-252

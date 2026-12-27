@@ -1,5 +1,12 @@
 # Implementation plan and approval gates
 
+## D-256 · Delivery-only beta
+
+- [x] Simplify public dispatch and setup while preserving send contracts and mappings.
+- [x] Authorize native ARM and Intel validation and publication of the exact green candidate.
+- [ ] Verify sources, native archives, images, signatures and Store promotion.
+- [ ] Defer hardware checks. No TV access or Home Assistant changes in this release.
+
 ## b19 observed native/public gates — handoff closure follows
 
 Exact [native run 40100876404](https://github.com/volkue-tech/frame-gallery-ha/actions/runs/40100876404) passed all five jobs. Both native validators and both actual publisher images each passed 6,435 production tests with eight root skips plus eight separate root checks. All four exact archives passed independent provenance/byte-hash/content checks; matching public sources, both immutable public-image steady-confirmation/recovery/preview probes and independent source/workflow-bound signatures passed. No physical no-wake guarantee.

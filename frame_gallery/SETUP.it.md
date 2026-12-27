@@ -1,6 +1,10 @@
 # Frame Gallery — installazione e prima scheda
 
-**0.1.0b19 — conferma facoltativa delle opere invariate (D-247/D-250/D-252).** NUOVO: `confirm_current_artwork`, sperimentale e disattivato per impostazione predefinita; richiede background e l'entità Samsung esistente `resume_state_entity`. Solo una sessione Art verificata e autorizzata separatamente può confermare modalità/ID sulla STESSA connessione, al massimo quattro GET al minuto. Nessuna nuova connessione, autorizzazione iniziale/ripresa, comando immagine/power/modalità o tentativo cieco. Le letture valide mantengono visibili artista/titolo/anteprima ancora recenti. Spento/menu/standby, dati HA/prove/orologio scaduti o errori chiudono la sessione. Resta il limite di otto ore; dopo disconnessione serve un'altra autorizzazione indipendente. Vecchio `current_state_refresh` e letture iniziali restano sospesi. `standby_resume` b18 resta separato/disattivato: osservare 30 s spento e 10 s acceso recente stabile, massimo sei tentativi/ora distanziati 60 s. Anche le letture possono influire su firmware o sonno; nessuna garanzia di non risveglio. Carte/script/dati/permessi compatibili. [Prove e limiti b19](https://github.com/volkue-tech/frame-gallery-ha/blob/main/BETA19_VALIDATION.md).
+> **Ultimo invio**
+>
+> Anteprima, titolo e artista si riferiscono all’ultimo invio riuscito. Non seguono la presentazione sul televisore.
+>
+> Se lo script usa già `hassio.app_stdin`, lascia attivo `background_mode`. L’app attenderà un comando di invio. La vecchia scheda in tempo reale resta in pausa. Per una nuova installazione segui la guida standard.
 
 [English](DOCS.md#installation) | [Deutsch](SETUP.de.md) | [Français](SETUP.fr.md) | [Español](SETUP.es.md) | **Italiano**
 

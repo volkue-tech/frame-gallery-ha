@@ -1,5 +1,9 @@
 # Product specification
 
+## D-255 · Delivery and last-sent preview
+
+Show the last successful send with optional title and artist. Preserve filters, scripts, existing data and saved delivery modes. Remove public current-image tracking, including all previous opt-ins. Existing current cards must never inherit the last-send caption as live data.
+
 ## Unchanged-image confirmation (D-252, local/offline, 2026-10-24)
 
 NEW default-off confirm_current_artwork may confirm an unchanged image only on

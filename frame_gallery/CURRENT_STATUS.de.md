@@ -1,4 +1,11 @@
-# Frame Gallery — Aktuelles Kunstwerk
+# Archiv · bis b19 · Frame Gallery — Aktuelles Kunstwerk
+
+> **Zuletzt gesendet** — Vorschau, Titel und Künstler beziehen sich auf den letzten erfolgreichen Versand. Sie folgen der Diashow am TV nicht. Nutzt dein bestehendes Skript `hassio.app_stdin`, lass `background_mode` eingeschaltet. Die App wartet dann auf einen ausdrücklichen Versandauftrag. Die frühere Live-Karte bleibt pausiert. Für neue Installationen gilt die Standardeinrichtung.
+>
+> [Einrichtung](SETUP.de.md)
+
+<details>
+<summary>Archiv · bis b19</summary>
 
 **0.1.0b19 — optionale Bestätigung unveränderter Kunstwerke (D-247/D-250/D-252).** NEU: `confirm_current_artwork`, experimentell und standardmäßig AUS; erforderlich sind Hintergrundmodus und die vorhandene Samsung-Entität `resume_state_entity`. Nur eine separat freigegebene, geprüfte Kunstmodus-Sitzung darf Modus/Bild-ID über DIESELBE Verbindung bestätigen, höchstens vier GETs pro Minute. Keine neue Verbindung, Start-/Wiederanlauffreigabe, Bild-/Power-/Modusbefehle oder blinden Wiederholungen. Gültige ruhige Abfragen halten noch frische Künstler-/Titel-/Vorschaudaten sichtbar. Aus/Menü/Standby, veraltete HA-/Bild-/Zeitnachweise oder Verbindungs-/Abfragefehler beenden die Sitzung. Die Achtstundengrenze bleibt; nach Abbruch ist eine spätere separate Freigabe nötig. Altes `current_state_refresh` und Startabrufe bleiben gesperrt. b18 `standby_resume` bleibt separat/standardmäßig AUS: laufend 30 s Aus, danach frisches stabiles 10 s An beobachten, höchstens sechs Versuche/Stunde mit 60 s Abstand. Auch Abfragen können Firmware/Schlaf beeinflussen; keine Nichtaufweckgarantie. Karten/Skripte/Daten/Rechte bleiben kompatibel. [b19-Nachweise und Grenzen](https://github.com/volkue-tech/frame-gallery-ha/blob/main/BETA19_VALIDATION.md).
 
@@ -71,3 +78,5 @@ content: >-
   {% endif %}
   {% endif %}
 ```
+
+</details>

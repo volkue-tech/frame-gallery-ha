@@ -1,4 +1,11 @@
-# Current artwork and optional background mode
+# Archive · through b19 · Current artwork and optional background mode
+
+> **Last sent** — The preview, title and artist describe the last successful send. They do not follow the TV slideshow. For an existing script using `hassio.app_stdin`, leave `background_mode` enabled. The app waits for an explicit send. The former live card stays paused. Keep the standard setup for new installations.
+>
+> [Setup](DOCS.md)
+
+<details>
+<summary>Archive · through b19</summary>
 
 > **0.1.0b19 — optional unchanged-artwork confirmation (D-247/D-250/D-252).** NEW `confirm_current_artwork` is experimental and OFF by default; it requires background mode and the existing Samsung `resume_state_entity`. Only an independently granted, verified Art session may confirm Art-on/current-ID on its SAME socket, at most four GETs per minute. No new connection, startup/recovery permission, image/power/mode command or blind retry. Quiet valid reads keep still-fresh artist/title/preview visible. Off/menu/standby, stale HA/proof/clock state or connection/query failure end the session. The eight-hour limit remains; a lost session needs a later independent grant. Old `current_state_refresh` and initial-on reads remain suspended. Optional b18 `standby_resume` is separate/default OFF: the running app must observe 30 s off then fresh stable 10 s on, with at most six attempts/hour and60s spacing. Reads can still affect firmware or sleep; this is NOT a no-wake guarantee. Existing cards/scripts/data/permissions remain compatible. [b19 evidence and limits](https://github.com/volkue-tech/frame-gallery-ha/blob/main/BETA19_VALIDATION.md).
 
@@ -201,5 +208,7 @@ keep a static caption alive.
 Saved IDs are historical correspondence, not continuous pixel verification. An external, unobserved replacement/reuse of a TV ID cannot be ruled out during event-only listening. A mismatching initial image comparison suppresses the saved caption. No general firmware/no-wake guarantee is claimed (D-235).
 
 The sensor is an app-published HA state, not a registered device integration; it may temporarily disappear after a Core restart. Stale or paused data hides the title. To return to one-shot operation, disable background mode, restart and restore the one-shot send script. Do not delete history or device pins to force a connection.
+
+</details>
 
 </details>

@@ -13,8 +13,8 @@ from frame_gallery import __main__ as entry
 from frame_gallery.errors import AlreadyRunning, StateError
 from frame_gallery.isolation.apparmor import ProfileError
 from frame_gallery.isolation.process import Launch
-from frame_gallery.observer.event_controller import EventController
 from frame_gallery.observer.model import Action, Command, Observation, Status
+from frame_gallery.observer.service import ScriptSender
 from frame_gallery.store.layout import StoreLayout
 
 
@@ -41,7 +41,7 @@ def test_main_dispatch_is_explicit(monkeypatch: pytest.MonkeyPatch) -> None:
 @pytest.mark.parametrize("auth_failure", [False, True])
 @pytest.mark.parametrize("platform", ["darwin", "linux"])
 @pytest.mark.parametrize("send_result", [0, 70, "stop", "no_match", "cleanup_failed"])
-def test_background_entry_waits_for_explicit_successful_send_before_reading(
+def test_service_never_starts_an_observer_even_after_success(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     has_token: bool,
@@ -163,7 +163,7 @@ def test_background_entry_waits_for_explicit_successful_send_before_reading(
 
     monkeypatch.setattr(entry, "signal", SimpleNamespace(SIGTERM=signal.SIGTERM, signal=handler))
 
-    def serve(controller: EventController, _receive: Any, stopped: Any) -> None:
+    def serve(controller: ScriptSender, _receive: Any, stopped: Any) -> None:
         assert not stopped()
         controller.start()
         clock.advance(60)
@@ -187,18 +187,18 @@ def test_background_entry_waits_for_explicit_successful_send_before_reading(
         assert published == []
         assert state_closed == [True]
         assert leftover.exists()
-        assert closed == [True]
+        assert closed == []
         return
     assert entry.background_main() == (70 if refuse else 0)
     assert sent == ([] if refuse else [True])
     # No real device-event profile is approved: even a successful explicit
     # delivery cannot silently restore the old short-lived polling path.
     assert reads == []
-    assert published[-1].status is (Status.VALIDATION_REQUIRED if refuse else Status.PAUSED)
+    assert published[-1].status is Status.PAUSED
     if refuse:
         assert len(published) == 1  # no retry even for non-auth publication failure
     assert "SUPERVISOR_TOKEN" not in environ
-    assert closed == [True]
+    assert closed == []
     assert signals[-1] == signal.SIG_DFL
     assert not leftover.exists()
     assert (state_dir / "keep.txt").read_bytes() == b"preserve"

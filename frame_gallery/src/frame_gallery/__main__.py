@@ -1,10 +1,9 @@
 """The app's entry point: ``python -m frame_gallery`` (§4, §17.5; Phase 6).
 
 Importing this module has no side effects (§11.3). :func:`main` defaults to
-the production ports and exactly one run. D-225 optionally dispatches to a
-trusted background supervisor; boot never uploads or reads the TV. D-230 permits
-experimental reads after a successful explicit send, without a no-wake claim.
-The legacy path builds:
+the production ports and exactly one run. The optional stdin service waits for
+explicit delivery commands.
+Neither path starts a TV observer. The delivery path builds:
 
 1. A :class:`CancellationController` that starts deferred, and only then the
    SIGTERM handler (D-141): a stop request during start-up is recorded, and
@@ -57,7 +56,7 @@ from frame_gallery.budget.clock import Clock, SystemClock
 from frame_gallery.budget.deadline import Deadline
 from frame_gallery.budget.limits import METADATA_REQUEST_ALLOWANCE
 from frame_gallery.budget.watchdog import RunWatchdog
-from frame_gallery.config.options import ConfigError, LogLevel, Options, parse_options
+from frame_gallery.config.options import ConfigError, LogLevel, parse_options
 from frame_gallery.config.vocabulary import BUILTIN_VOCABULARY
 from frame_gallery.domain import SourceKey
 from frame_gallery.errors import AlreadyRunning, StateError
@@ -70,7 +69,6 @@ from frame_gallery.isolation.process import (
     Launch,
     ProcessExecutor,
     ServiceInput,
-    SessionProcess,
 )
 from frame_gallery.logs.redact import Redactor
 from frame_gallery.logs.setup import configure_logging, set_app_level
@@ -79,13 +77,8 @@ from frame_gallery.net.gateway import Gateway
 from frame_gallery.net.identity import ClientIdentity, project_identity
 from frame_gallery.net.transport import SystemResolver, Urllib3Transport
 from frame_gallery.net.wire import Resolver, Transport
-from frame_gallery.observer.backend import HostObserver
-from frame_gallery.observer.event_backend import EventBackend
-from frame_gallery.observer.event_controller import EventController
-from frame_gallery.observer.model import Observation, StatusReason
-from frame_gallery.observer.service import PublicationGuard, serve
-from frame_gallery.observer.standby import StandbyResumeMonitor
-from frame_gallery.observer.wake import CachedStateStopMonitor
+from frame_gallery.observer.model import Observation
+from frame_gallery.observer.service import PublicationGuard, ScriptSender, serve
 from frame_gallery.providers import aic, cma
 from frame_gallery.providers.aic import AicProvider, aic_policy
 from frame_gallery.providers.cma import CmaProvider, cma_policy
@@ -93,12 +86,10 @@ from frame_gallery.providers.commons import CommonsProvider, commons_policy
 from frame_gallery.providers.local_media import LocalInspectionProbe, LocalMediaProvider
 from frame_gallery.randomness import RandomSource, SystemRandomSource
 from frame_gallery.store.artwork_bindings import BindingStore, ObserverLock
-from frame_gallery.store.current_preview import CurrentPreview
 from frame_gallery.store.diagnostics import log_storage
 from frame_gallery.store.layout import StoreLayout
 from frame_gallery.store.options_file import OptionsFile
 from frame_gallery.store.preview import PREVIEW_PARTS
-from frame_gallery.store.resume_budget import ResumeBudget
 from frame_gallery.tv.port import Television
 from frame_gallery.tv.samsung import HostTelevision
 
@@ -171,66 +162,13 @@ def _service_cleanup(layout: StoreLayout, clock: Clock) -> bool:
     return True
 
 
-def _standby_recovery(
-    options: Options,
-    layout: StoreLayout,
-    reader: SupervisorHelperReader,
-    clock: Clock,
-) -> StandbyResumeMonitor | None:
-    if not options.standby_resume:
-        return None
-    budget = ResumeBudget(layout.data)
-    return StandbyResumeMonitor(
-        lambda: reader.read_wake_state(
-            options.resume_state_entity or "",
-            Deadline(clock, clock.monotonic() + 2, "cached TV state"),
-        ),
-        clock.monotonic,
-        lambda: clock.utc_now().timestamp(),
-        reserve=budget.reserve,
-        block_auth=budget.block_auth,
-        clear_auth=budget.clear_auth,
-        configured=bool(options.resume_state_entity),
-    )
-
-
-def _prepare_standby(recovery: StandbyResumeMonitor | None, observer: HostObserver) -> bool:
-    return recovery is not None and recovery.claim() and observer.prepare_resume()
-
-
-def _recovery_status(recovery: StandbyResumeMonitor | None) -> Callable[[], StatusReason | None]:
-    if recovery is not None:
-        return recovery.take_status
-    held = iter((StatusReason.SAFETY_HOLD,))
-    return lambda: next(held, None)
-
-
-def _send_for_observer(
-    child: DeliveryProcess,
-    observer: HostObserver,
-    stopping: Callable[[], bool],
-) -> int:
-    before = observer.delivery_snapshot()
-    code = child.run()
-    if code == 0 and not stopping() and observer.after_delivery(before):
-        return 0
-    # One-shot exit 0 includes no_match, TV errors and cancellation.
-    # Never turn those into authorization to read a sleeping TV.
-    return 1
-
-
 def background_main() -> int:
-    """Explicit experimental service with D-247's automatic-I/O safety hold.
-
-    A fresh successful delivery or NEW settled standby consent may arm one session.
-    Old saved resume/refresh options cannot authorize automatic connections or GETs.
-    A configured cached HA entity is a stop signal only, never Art Mode proof.
-    """
+    """Compatibility service for existing app_stdin scripts. Never observes the TV."""
     clock, layout = SystemClock(), StoreLayout()
     source = OptionsFile(layout.data)
     networks = ContainerNetworks().container_networks()
     try:
-        options = parse_options(
+        parse_options(
             source.load(Deadline(clock, clock.monotonic() + 3, "service options")),
             vocabulary=BUILTIN_VOCABULARY,
             excluded_networks=networks,
@@ -264,18 +202,6 @@ def background_main() -> int:
         token=reduced.supervisor_token, resolver=resolver, transport=transport, networks=networks
     )
     store, lock = BindingStore(layout.data), ObserverLock(layout.data)
-    executor = ProcessExecutor(launch, clock)
-    observer = HostObserver(
-        executor,
-        layout.data,
-        layout.media,
-        options.tv_host,
-        stopped=stopping,
-        # D-247: retain the saved option but quarantine outgoing minute GETs.
-        current_state_refresh=False,
-        art_only_refresh=options.confirm_current_artwork,
-    )
-    session = SessionProcess(ProcessExecutor(launch, clock), clock.monotonic)
     previous = signal.signal(signal.SIGTERM, lambda _signum, _frame: stopped.set())
     try:
         lock.acquire()
@@ -287,63 +213,21 @@ def background_main() -> int:
             return publisher.publish(
                 owner,
                 observation,
-                store.resolve(observation),
-                Deadline(clock, clock.monotonic() + 2, "current artwork"),
-                prepare_preview=lambda binding, deadline: CurrentPreview(
-                    layout.data, layout.media
-                ).publish(observer.preview_association(observation, binding), deadline),
+                None,
+                Deadline(clock, clock.monotonic() + 2, "script readiness"),
             )
 
         publication = PublicationGuard(publish, stopped.set)
-        wake_reader = SupervisorHelperReader(
-            token=reduced.supervisor_token,
-            resolver=resolver,
-            transport=transport,
-            networks=networks,
-        )
-        wake_monitor = CachedStateStopMonitor(
-            lambda: wake_reader.read_wake_state(
-                options.resume_state_entity or "",
-                Deadline(clock, clock.monotonic() + 2, "cached TV state"),
-            ),
-            clock.monotonic,
-            lambda: clock.utc_now().timestamp(),
-            enabled=bool(options.resume_state_entity),
-        )
-        recovery = _standby_recovery(options, layout, wake_reader, clock)
-
-        controller = EventController(
-            send=functools.partial(_send_for_observer, child, observer, stopping),
-            source=EventBackend(
-                observer, session, clock.monotonic, policy=observer.event_policy, diagnostics=True
-            ),
+        controller = ScriptSender(
+            send=child.run,
             publish=publication,
             claim=lambda command: store.claim(command, clock.utc_now().timestamp()),
             stopped=stopping,
-            monitor_wake=recovery.poll if recovery is not None else wake_monitor.poll,
-            prepare_resume=functools.partial(_prepare_standby, recovery, observer),
-            supersede_wake=recovery.supersede if recovery is not None else lambda: None,
-            idle_status=_recovery_status(recovery),
-            observe_result=recovery.observe if recovery is not None else lambda _seen: None,
-            delivered=recovery.delivered if recovery is not None else lambda: None,
-            report_reasons=True,
-        )
-        _log.warning(
-            "event background service ready; no automatic initial reads; "
-            "old opt-ins remain suspended; confirm_current_artwork=%s permits only "
-            "strict existing-Art-socket confirmation; standby_resume=%s requires a new settled "
-            "off/on edge and durable bounded grant; connection side effects remain unverified",
-            options.confirm_current_artwork,
-            options.standby_resume,
         )
         serve(controller, incoming.receive, stopping)
     finally:
-        try:
-            session.stop()
-        finally:
-            executor.terminate_all()
-            lock.close()
-            signal.signal(signal.SIGTERM, previous)
+        lock.close()
+        signal.signal(signal.SIGTERM, previous)
     return REFUSED_EXIT_CODE if publication.failed else 0
 
 

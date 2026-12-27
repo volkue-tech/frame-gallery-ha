@@ -1,4 +1,11 @@
-# Œuvre actuelle et mode arrière-plan facultatif
+# Archive · jusqu’à b19 · Œuvre actuelle et mode arrière-plan facultatif
+
+> **Dernier envoi** — L’aperçu, le titre et l’artiste correspondent au dernier envoi réussi. Ils ne suivent pas le diaporama du téléviseur. Si votre script utilise déjà `hassio.app_stdin`, laissez `background_mode` activé. L’application attend alors une commande d’envoi. L’ancienne carte en direct reste en pause. Pour une nouvelle installation, suivez le guide standard.
+>
+> [Installation](SETUP.fr.md)
+
+<details>
+<summary>Archive · jusqu’à b19</summary>
 
 > **0.1.0b19 — confirmation facultative des œuvres inchangées (D-247/D-250/D-252).** NOUVEAU : `confirm_current_artwork`, expérimental et désactivé par défaut ; exige le mode arrière-plan et l'entité Samsung existante `resume_state_entity`. Seule une session Art vérifiée et autorisée séparément peut confirmer mode/ID sur la MÊME connexion, au maximum quatre GET par minute. Aucune nouvelle connexion, autorisation de démarrage/reprise, commande image/alimentation/mode ni répétition aveugle. Les lectures valides conservent les données artiste/titre/aperçu encore fraîches. Arrêt/menu/veille, données HA/preuves/horloge périmées ou échec ferment la session. Limite de huit heures maintenue ; après déconnexion, une nouvelle autorisation indépendante est nécessaire. Ancien `current_state_refresh` et lecture initiale restent suspendus. `standby_resume` b18 reste séparé/désactivé : observer 30 s d'arrêt puis 10 s d'allumage récent stable, six tentatives/heure maximum espacées de 60 s. Même les lectures peuvent affecter le micrologiciel ou la veille ; aucune garantie de non-réveil. Cartes/scripts/données/droits compatibles. [Preuves et limites b19](https://github.com/volkue-tech/frame-gallery-ha/blob/main/BETA19_VALIDATION.md).
 
@@ -208,5 +215,7 @@ maintenir artificiellement une légende actuelle.
 Les ID enregistrés sont des correspondances historiques, pas une vérification continue des pixels. Une réutilisation externe d'ID non observée ne peut pas être exclue. Une comparaison initiale contradictoire bloque la légende enregistrée. Aucune garantie générale de non-réveil ou de firmware (D-235).
 
 Le capteur est un état publié par l'app, pas une intégration d'appareil enregistrée. Il peut manquer après un redémarrage de Core. Les données périmées/suspendues masquent le titre. Pour revenir au mode ponctuel : désactivez le mode, redémarrez et restaurez le script initial. N'effacez pas l'historique ou les identités pour forcer la connexion.
+
+</details>
 
 </details>

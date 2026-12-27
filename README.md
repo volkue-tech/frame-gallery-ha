@@ -1,10 +1,8 @@
 # Frame Gallery for Home Assistant
 
-> **0.1.0b19 — optional unchanged-artwork confirmation (D-247/D-250/D-252).** NEW `confirm_current_artwork` is experimental and OFF by default; it requires background mode and the existing Samsung `resume_state_entity`. Only an independently granted, verified Art session may confirm Art-on/current-ID on its SAME socket, at most four GETs per minute. No new connection, startup/recovery permission, image/power/mode command or blind retry. Quiet valid reads keep still-fresh artist/title/preview visible. Off/menu/standby, stale HA/proof/clock state or connection/query failure end the session. The eight-hour limit remains; a lost session needs a later independent grant. Old `current_state_refresh` and initial-on reads remain suspended. Optional b18 `standby_resume` is separate/default OFF: the running app must observe 30 s off then fresh stable 10 s on, with at most six attempts/hour and60s spacing. Reads can still affect firmware or sleep; this is NOT a no-wake guarantee. Existing cards/scripts/data/permissions remain compatible. [b19 evidence and limits](https://github.com/volkue-tech/frame-gallery-ha/blob/main/BETA19_VALIDATION.md).
-
 Fresh artwork on your Samsung Frame. Start it with a tap from Home Assistant.
 
-> **0.1.0b19 public beta:** 1000 curated Commons works, optional artist and
+> **Public beta:** 1000 curated Commons works, optional artist and
 > colour selection, and configuration in English, German, French, Spanish and Italian.
 > Update in place; saved sources, dashboard helpers and history stay compatible.
 
@@ -85,124 +83,13 @@ The default prefers landscape works close to 16:9. If no suitable new work is fo
 
 When reporting a problem, include the app version, TV model and the final outcome line. Remove personal details and secrets before sharing logs. Do not include pairing tokens, passwords or access tokens.
 
-## Public beta
+## Upgrading from an earlier beta
 
-**[0.1.0b17](https://github.com/volkue-tech/frame-gallery-ha/releases/tag/v0.1.0b17)** suspends automatic initial/wake synchronization and minute
-reads, including saved opt-ins. Only a fresh, explicitly requested successful
-send may start passive slideshow observation. Sleep, menu/TV mode or connection
-loss does not grant recovery; unchanged pictures expire. It adds a separate
-bounded optional current-image preview. Existing cards and scripts remain
-compatible. See [b17 validation](BETA17_VALIDATION.md) and the
-[matching sources](https://github.com/volkue-tech/frame-gallery-ha/releases/tag/sources-v0.1.0b17).
-This is a conservative restriction, not a no-wake guarantee. Publication alone
-does not update or start an installed app.
+**Last sent** — The preview, title and artist describe the last successful send. They do not follow the TV slideshow.
 
-### Historical releases — not the b17 observer instructions
+For an existing script using `hassio.app_stdin`, leave `background_mode` enabled. The app waits for an explicit send. The former live card stays paused. Keep the standard setup for new installations. Saved TV artwork mappings and send history are retained. The app no longer opens automatic TV sessions after startup or standby. In the standard configuration, starting the app explicitly sends one work and the app exits. Keep automatic start and Watchdog off.
 
-The recovery and minute-read features described below belong to earlier releases
-and are suspended in b17. Use the current safety notice and
-[current-artwork guide](frame_gallery/CURRENT_ARTWORK.md) for b17.
-
-**[0.1.0b16](https://github.com/volkue-tech/frame-gallery-ha/releases/tag/v0.1.0b16)** fixes
-reply-name parsing in the existing optional same-connection refresh. Recorded
-real responses now pass strict correlation instead of being rejected. With background mode and the
-separate default-OFF `current_state_refresh` option enabled, bounded mode/ID
-checks can refresh known captions after menu/slideshow navigation or an unchanged
-image. Checks use the existing Art socket at most once per minute, never another
-connection or an image/power/mode command; unknown art has no invented caption.
-Art-channel off/navigation clears captions while retaining mode-only checks;
-physical standby, HA off or a closed socket still stops. Requests may affect
-automatic sleep. Offline checks do not certify all firmware or no-wake behaviour.
-See [b16 validation](BETA16_VALIDATION.md) and the
-[matching sources](https://github.com/volkue-tech/frame-gallery-ha/releases/tag/sources-v0.1.0b16).
-Existing cards, scripts and per-TV memory remain compatible; publication alone
-does not update or start your installed app.
-
-**[0.1.0b11 is available](https://github.com/volkue-tech/frame-gallery-ha/releases/tag/v0.1.0b11).**
-Optional experimental recovery after sleep: configure this TV's existing local
-Samsung HA entity in `resume_state_entity`. A freshly observed off-to-on edge
-permits one read-only attempt using an earlier saved per-TV upload association,
-without sending another artwork. Startup-on does not connect; stale/duplicate/
-unknown states do not grant retries. Fresh device/Art Mode/image proof is still
-required. The exact parent-only association-backup link rule is also corrected.
-Existing cards, sources, history and dependencies stay compatible; no extra
-helper, extension, configuration.yaml edit or Green privileges. Update in place,
-without uninstalling. Background stays experimental/default OFF; the new entity
-is unset by default. A connection may wake the TV or affect its mode. No new
-hardware/sleep or universal no-wake guarantee is claimed; display age limits stay.
-Native ARM/Intel validators and actual publisher images, matching public sources,
-four verified evidence archives, anonymous pulls/imports and independent signatures
-passed. See the [b11 validation report](BETA11_VALIDATION.md) and
-[five-language current-artwork guide](frame_gallery/CURRENT_ARTWORK.md).
-
-**[0.1.0b10 is available](https://github.com/volkue-tech/frame-gallery-ha/releases/tag/v0.1.0b10).**
-Incomplete sequences of recognized slideshow events clear the caption and wait
-on the same finite connection for a later complete sequence. Fixed diagnostic
-codes help distinguish failures, without raw TV messages or credentials.
-No new query, thumbnail request or reconnect. Per-TV artwork memory, catalogue,
-filters, permissions and existing cards remain unchanged. Background stays
-experimental and OFF by default; connections may still wake a TV.
-Both native ARM/Intel validators and actual publisher images passed, with
-matching public sources, four hash/provenance-checked evidence archives,
-anonymous image pulls/imports and independent signatures. See the
-[b10 validation report](BETA10_VALIDATION.md) and
-[five-language current-artwork guide](frame_gallery/CURRENT_ARTWORK.md).
-The exact b9 live-abort cause remains unproven. No new b10 Green/TV live test
-or general no-wake guarantee is claimed.
-Update in place, without uninstalling.
-
-**[0.1.0b7 is available](https://github.com/volkue-tech/frame-gallery-ha/releases/tag/v0.1.0b7).** Optional artist selection
-alone or combined with colour, complete native favourites cards and configuration
-names/help in EN/DE/FR/ES/IT. The 1000 works and all existing history/pins/cards
-remain unchanged. Matching public sources, native ARM/Intel validators and actual
-publisher images, bounded evidence checks, anonymous pulls/imports and independent
-signatures passed. See the [b7 validation report](BETA7_VALIDATION.md).
-No new Green/TV/frontend-language test is claimed. Update in place, without
-uninstalling. History reset remains a proposal, not a shipped feature.
-
-[0.1.0b6](https://github.com/volkue-tech/frame-gallery-ha/releases/tag/v0.1.0b6) introduced exactly 1000 active works (344
-unchanged baseline + 656 additions), one Commons colour wish and an optional
-native colour dropdown. The 56 user-approved temporary holds and seven reserves
-retain all research and IDs; no history reset. Local gates, matching public
-sources, native ARM/Intel validators and actual publisher images, anonymous
-pulls and independent signatures passed. See the [b6 validation report](BETA6_VALIDATION.md).
-No new Green/TV test is included. Update in place, without uninstalling;
-saved settings and existing dashboard helpers remain compatible.
-Previous releases remain available below.
-
-[0.1.0b5](https://github.com/volkue-tech/frame-gallery-ha/releases/tag/v0.1.0b5)
-expands Commons to 400 works from 299 artist labels, puts it first/default for
-new installations, and clarifies the optional dashboard setup. All 166 b4 pins
-are retained unchanged. Both native validators and actual publisher images,
-hash-checked evidence, anonymous sources/pulls and independent signatures passed.
-See the [b5 validation report](BETA5_VALIDATION.md). No new Green/TV test is
-claimed. Samsung IP detection remains deferred. Update without uninstalling;
-your saved sources, helpers and sent-image history stay compatible.
-
-[0.1.0b4](https://github.com/volkue-tech/frame-gallery-ha/releases/tag/v0.1.0b4)
-expands the Commons selection to 166 near-widescreen JPEG works from 112 artist
-labels. All 200 research proposals are retained; 34 require further rights,
-proportion or source-format review. Matching public sources, both native
-validators and actual images, anonymous pulls and independent signatures passed.
-See the [b4 validation report](BETA4_VALIDATION.md). No new Green/TV live validation
-is claimed for this catalogue update. Update in place; existing options,
-dashboard helpers and sent-image history stay compatible.
-
-[0.1.0b3](https://github.com/volkue-tech/frame-gallery-ha/releases/tag/v0.1.0b3)
-adds 50 curated Commons works and clearer English/German configuration. Native
-ARM/Intel checks, independent signatures, an in-place Green update, two distinct
-deliveries, preview/caption/loading/cleanup and physical confirmation of the
-second work passed in the [recorded b3 scope](BETA3_VALIDATION.md).
-
-[0.1.0b2](https://github.com/volkue-tech/frame-gallery-ha/releases/tag/v0.1.0b2)
-adds optional artwork information. Native ARM/Intel image checks passed, and an
-existing public Green installation was upgraded and software-tested without a
-data reset. Physical TV confirmation for those b2 runs is deferred by the user;
-protocol success is not a visual observation. See the [b2 validation scope](BETA2_VALIDATION.md).
-
-[0.1.0b1](https://github.com/volkue-tech/frame-gallery-ha/releases/tag/v0.1.0b1) was tested on Home Assistant Green and a real Samsung Frame: installation from the public repository, artwork delivery, preview refresh, loading completion and temporary-file cleanup passed in the documented scope. This is not a guarantee for every TV model; first-time pairing on every model has not been verified.
-
-The app runs once, then stops. It does not remove artworks already stored on your TV. It remembers the latest 20 000 deliveries; very old artworks can eventually return. [Read the limitations](frame_gallery/DOCS.md#good-to-know) before relying on unattended use.
+See the [changelog](frame_gallery/CHANGELOG.md) for previous releases.
 
 ## For contributors
 

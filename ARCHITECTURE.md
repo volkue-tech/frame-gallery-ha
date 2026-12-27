@@ -1,5 +1,9 @@
 # Frame Gallery for Home Assistant — Architecture proposal
 
+## D-255 · Delivery-only boundary
+
+The public entry dispatches to one bounded delivery or a compatible stdin service. Only a fresh, durably claimed new_artwork command may run its delivery child. Publish paused on the existing owned sensor for compatibility. No automatic TV sessions. Keep device-scoped storage unchanged.
+
 ## D-252 Art-only steady confirmation (local/offline, 2026-10-24)
 
 The separately default-off confirm_current_artwork selects an art_only_refresh

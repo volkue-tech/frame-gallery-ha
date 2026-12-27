@@ -1,5 +1,13 @@
 # Project status
 
+## 0.1.0b20 · Delivery and last-sent preview
+
+The public entry no longer dispatches experimental observation or wake recovery.
+The standard send path and legacy command-driven scripts retain their existing
+contracts. The previous current-artwork sensor reports paused in compatibility
+mode. Historical validation results below refer to earlier builds. The release
+requires source, native image and signature checks before Store promotion.
+
 ## b19 observed native/public gates — handoff closure follows
 
 Exact [native run 40100876404](https://github.com/volkue-tech/frame-gallery-ha/actions/runs/40100876404) passed all five jobs. Both native validators and both actual publisher images each passed 6,435 production tests with eight root skips plus eight separate root checks. All four exact archives passed independent provenance/byte-hash/content checks; matching public sources, both immutable public-image steady-confirmation/recovery/preview probes and independent source/workflow-bound signatures passed. No physical no-wake guarantee.

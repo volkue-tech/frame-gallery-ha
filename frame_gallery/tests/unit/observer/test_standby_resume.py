@@ -253,3 +253,33 @@ def test_shutdown_during_sleep_publication_prevents_any_further_processing() -> 
     assert controller.command(command())
     assert stopping
     assert not controller._active
+
+
+def test_archived_reason_reporting_and_failed_resume_without_a_connection() -> None:
+    r, source = Rig(), ControllerRig()
+    reason: StatusReason | None = None
+    controller = EventController(
+        send=source.send,
+        source=source.rig.backend,
+        publish=source.publish,
+        claim=source.claim,
+        stopped=lambda: False,
+        report_reasons=True,
+        idle_status=lambda: reason,
+        observe_result=r.monitor.observe,
+    )
+    controller.start()
+    assert source.published[-1].reason is StatusReason.ASSOCIATION_REQUIRED
+    reason = StatusReason.SAFETY_HOLD
+    controller.tick()
+    controller.tick()
+    assert len(source.published) == 2
+    assert source.published[-1].reason is reason
+    assert not controller.resume()
+    assert source.published[-1].reason is StatusReason.ASSOCIATION_REQUIRED
+    assert not source.rig.session.starts
+    assert controller.command(command())
+    assert source.published[-1].status is Status.CHECKING
+    source.rig.add({"kind": "end", "status": "not_authorized"})
+    controller.tick()
+    assert source.published.pop().reason is StatusReason.TV_AUTHORIZATION

@@ -1,5 +1,9 @@
 # Acceptance tests
 
+## D-255 · Delivery compatibility and passive evidence
+
+Exercise old options, startup, idle, shutdown, explicit sends, duplicates, stale requests, failed publication and disabled refresh. Assert no TV observer is constructed, existing data survives and the legacy sensor does not report any current image.
+
 ## Art-only steady confirmation (D-252, local/offline)
 
 - New flag defaults OFF; old saved flags and boot/HA on alone send zero reads.

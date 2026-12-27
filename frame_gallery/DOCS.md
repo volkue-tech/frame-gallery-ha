@@ -1,8 +1,12 @@
 # Frame Gallery
 
-> **0.1.0b19 — optional unchanged-artwork confirmation (D-247/D-250/D-252).** NEW `confirm_current_artwork` is experimental and OFF by default; it requires background mode and the existing Samsung `resume_state_entity`. Only an independently granted, verified Art session may confirm Art-on/current-ID on its SAME socket, at most four GETs per minute. No new connection, startup/recovery permission, image/power/mode command or blind retry. Quiet valid reads keep still-fresh artist/title/preview visible. Off/menu/standby, stale HA/proof/clock state or connection/query failure end the session. The eight-hour limit remains; a lost session needs a later independent grant. Old `current_state_refresh` and initial-on reads remain suspended. Optional b18 `standby_resume` is separate/default OFF: the running app must observe 30 s off then fresh stable 10 s on, with at most six attempts/hour and60s spacing. Reads can still affect firmware or sleep; this is NOT a no-wake guarantee. Existing cards/scripts/data/permissions remain compatible. [b19 evidence and limits](https://github.com/volkue-tech/frame-gallery-ha/blob/main/BETA19_VALIDATION.md).
+> **Last sent**
+>
+> The preview, title and artist describe the last successful send. They do not follow the TV slideshow.
+>
+> For an existing script using `hassio.app_stdin`, leave `background_mode` enabled. The app waits for an explicit send. The former live card stays paused. Keep the standard setup for new installations.
 
-> **0.1.0b19 public beta:** [1000 near-widescreen Wikimedia Commons works](COMMONS.md), optional Commons artist/colour selection and [native dashboard pickers](COMMONS_ARTIST.md).
+> **Public beta:** [1000 near-widescreen Wikimedia Commons works](COMMONS.md), optional Commons artist/colour selection and [native dashboard pickers](COMMONS_ARTIST.md).
 > No API key is needed. Update without uninstalling; your saved sources and
 > existing camera, timer, script and optional artwork-information helper still work.
 
@@ -258,9 +262,7 @@ mode: single
 | Fit | `contain` shows the whole work with margins; `cover` fills the screen and may crop. | `contain` |
 | Margin colour | The margin colour in `contain` mode, as `#RRGGBB`. | `#000000` |
 | Source, department, period, colour and artist helpers | Optional helpers whose state replaces the matching option at every start (see below and [artist guide](COMMONS_ARTIST.md)). | empty |
-| Background mode | Optional experimental event-based current-artwork information. Keeps the service running; use the separate [complete setup and send script](CURRENT_ARTWORK.md). Connections may wake the TV or affect its mode. | off |
-| Initial sync / resume after sleep (`resume_state_entity`, historical label) | In b17 this optional existing Samsung `media_player` or `remote` entity is a **stop signal only**. HA off, unavailable/invalid state or a monitoring gap can stop observation; HA on never starts or resumes a TV connection. Automatic startup/wake synchronization is suspended, including saved opt-ins. | empty |
-| Current-state refresh (`current_state_refresh`, historical label) | In b17 minute mode/ID reads are **suspended**, including saved enabled values. After a fresh explicit successful send, only the passive slideshow receiver can confirm later known works. Static pictures expire; menu/sleep/connection loss does not trigger automatic recovery. | off |
+| Compatibility for existing send scripts | Keep on only for scripts using `hassio.app_stdin`. In this mode, starting the app waits for a command. | Off |
 | Log detail | `info`, or `debug` for every candidate the app considered. | `info` |
 
 Version 0.1.0b5 and newer put **Wikimedia Commons first** and select it for new
@@ -294,7 +296,11 @@ Put JPEG and PNG files into the folder `frame_gallery/library` of Home Assistant
 
 ## Common questions
 
-**Why does the app say "Stopped" after showing a picture?** That is normal. Each start sends one work, updates the preview and exits. Start it again for another work; leave Watchdog off.
+**Why does the app say "Stopped" after showing a picture?** In the standard setup each start sends one work, updates the preview and exits. Start it again for another work. Keep Watchdog and automatic start off.
+
+**I used the old live card. What changes?** Your send card still uses `latest.jpg` and the optional [last-sent caption](ARTWORK_INFO.md). The second card can stay in place, but it no longer follows the screen. Its old `current.jpg` may still exist and can be stale. The app preserves stored TV image IDs and does not reconnect after standby.
+
+**Why is the app running without sending?** If your existing script uses `hassio.app_stdin`, keep **Compatibility for existing send scripts** on and use your usual card. Starting the app alone in that mode only prepares it to receive commands. The standard script uses `hassio.app_start` alone and needs the option off.
 
 **Will the TV image be cropped?** Not with the default `contain` setting. When proportions differ, margins appear. The app prefers works near 16:9 and can fall back to other landscape works. Choose `cover` only if cropping is acceptable.
 
@@ -306,7 +312,7 @@ Put JPEG and PNG files into the folder `frame_gallery/library` of Home Assistant
 
 **Can I filter by artist, colour or style, or use Google Arts & Culture?** From b6, Commons supports one colour wish; b7 adds an optional artist, alone or intersected with colour. Native dropdown cards are optional. Chicago supports period; Cleveland supports department and period. Those sources and local images do not apply the Commons artist/colour wishes. Art-style filtering is unavailable, and Google is not one of the sources.
 
-**Do old pictures accumulate on Home Assistant?** Downloaded and prepared images are temporary and are cleaned up. The app retains the latest preview, bounded history and metadata, not an ever-growing archive of artwork downloads. Your own media library is left untouched. Pictures uploaded to the TV do stay on the TV; this app does not delete them.
+**Do old pictures accumulate on Home Assistant?** Downloaded and prepared images are temporary and are cleaned up. The app retains the last preview, a bounded history, per-TV artwork mappings and a private thumbnail cache of up to 128 MiB. Your own media library is left untouched. Pictures uploaded to the TV do stay on the TV; this app does not delete them.
 
 **Still stuck?** [Open an issue](https://github.com/volkue-tech/frame-gallery-ha/issues) with your app version, TV model and final log outcome. Remove private details, pairing tokens, passwords and access tokens before sharing logs.
 
@@ -355,7 +361,7 @@ To start over completely, uninstall the app and install it again. Uninstalling r
 ## Privacy
 
 - The app sends nothing about you, your images, your configuration, or your TV to any third party, and it has no analytics.
-- It contacts only the source you selected (a museum or Wikimedia Commons and its image host), your TV on your home network, and, if you use helpers or the loading timer, Home Assistant itself. The selected source sees normal request metadata, including your public IP address.
+- It contacts only the source you selected (a museum or Wikimedia Commons and its image host), your TV on your home network, and, if you use helpers, the loading timer or script compatibility, Home Assistant itself. The selected source sees normal request metadata, including your public IP address.
 - Source requests carry the app's name, version, and a project contact address. Commons uses its dedicated project contact; users need no account or API key.
 
 ## Licences

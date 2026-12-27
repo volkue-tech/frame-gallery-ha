@@ -1,4 +1,6 @@
-# Optional artwork information
+# Last sent · optional artwork information
+
+The image and caption describe the last successful send. They stay together when the TV changes images independently or sleeps. Existing camera, timer, script and helper IDs can stay as they are.
 
 **Available in 0.1.0b2 and newer; not available in 0.1.0b1.** Update the existing
 app from its Info tab — do not uninstall it or reset its history. Its configuration

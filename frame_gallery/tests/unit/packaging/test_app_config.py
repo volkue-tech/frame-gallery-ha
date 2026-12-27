@@ -47,28 +47,18 @@ SCHEMA: Final[dict[str, str]] = CONFIG["schema"]
 OPTIONS: Final[dict[str, object]] = CONFIG["options"]
 
 
-@pytest.mark.parametrize(
-    ("language", "suspended", "stop_only", "hold"),
-    [
-        ("en", "suspended", "stop signal only", "Safety hold"),
-        ("de", "gesperrt", "nur Stoppsignal", "Sicherheitsbremse"),
-        ("fr", "suspendue", "arrêt uniquement", "Mesure de sécurité"),
-        ("es", "suspendida", "solo señal de parada", "Medida de seguridad"),
-        ("it", "sospesa", "solo segnale di arresto", "Misura di sicurezza"),
-    ],
-)
-def test_all_configuration_locales_disclose_the_safety_hold_without_migrating_options(
-    language: str, suspended: str, stop_only: str, hold: str
-) -> None:
+@pytest.mark.parametrize("language", ["en", "de", "fr", "es", "it"])
+def test_delivery_compatibility_is_the_only_remaining_service_option(language: str) -> None:
     fields = SCRIPT.translations(language)["configuration"]
-    assert suspended in fields["current_state_refresh"]["name"]
-    assert stop_only.casefold() in fields["resume_state_entity"]["description"].casefold()
-    assert "standby_resume" in fields["resume_state_entity"]["description"]
-    assert "30" in fields["standby_resume"]["description"]
-    assert "10" in fields["standby_resume"]["description"]
-    assert SCHEMA["standby_resume"] == "bool?"
-    assert "standby_resume" not in OPTIONS  # upgrades do not acquire new consent
-    assert hold in fields["background_mode"]["description"]
+    retired = {
+        "current_state_refresh",
+        "resume_state_entity",
+        "standby_resume",
+        "confirm_current_artwork",
+    }
+    for surface in (fields, SCHEMA, OPTIONS):
+        assert retired.isdisjoint(surface)
+    assert "hassio.app_stdin" in fields["background_mode"]["description"]
     assert SCRIPT.config() == CONFIG
 
 
@@ -218,8 +208,6 @@ def test_optional_service_keeps_legacy_default_and_needs_no_extra_privileges() -
     assert CONFIG["stdin"] is True
     assert SCHEMA["background_mode"] == "bool?"
     assert "background_mode" not in CONFIG["options"]
-    assert SCHEMA["resume_state_entity"] == r"match(^(?:media_player|remote)\.[a-z0-9_]{1,64}$)?"
-    assert "resume_state_entity" not in CONFIG["options"]
     assert CONFIG["stage"] == "experimental"
     assert CONFIG["homeassistant"] == "2026.2.0"
     assert CONFIG["homeassistant_api"] is True

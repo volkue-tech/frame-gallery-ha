@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Protocol
 
-from frame_gallery.observer.model import Command, Observation
+from frame_gallery.observer.model import Action, Command, Observation, Status, StatusReason
 
 
 class PublicationGuard:
@@ -21,6 +21,38 @@ class PublicationGuard:
         if not self._publish(observation):
             self.failed = True
             self._stop()
+
+
+class ScriptSender:
+    """D-255. Keep script readiness and idempotent delivery separate from observation."""
+
+    def __init__(
+        self,
+        *,
+        send: Callable[[], int],
+        publish: Callable[[Observation], None],
+        claim: Callable[[Command], bool],
+        stopped: Callable[[], bool],
+    ) -> None:
+        self._send, self._publish = send, publish
+        self._claim, self._stopped = claim, stopped
+
+    def start(self) -> None:
+        self._publish(Observation(Status.PAUSED, reason=StatusReason.SAFETY_HOLD))
+
+    def command(self, command: Command) -> bool:
+        if command.action is not Action.NEW_ARTWORK or self._stopped():
+            return False
+        if not self._claim(command) or self._stopped():
+            return False
+        self._send()
+        return True
+
+    def tick(self) -> None:
+        """Idle time never triggers a delivery or TV read."""
+
+    def stop(self) -> None:
+        self._publish(Observation(Status.PAUSED, reason=StatusReason.SERVICE_STOPPED))
 
 
 class ServiceController(Protocol):
