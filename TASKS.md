@@ -4,8 +4,9 @@
 
 - [x] Simplify public dispatch and setup while preserving send contracts and mappings.
 - [x] Authorize native ARM and Intel validation and publication of the exact green candidate.
-- [ ] Verify sources, native archives, images, signatures and Store promotion.
-- [ ] Defer hardware checks. No TV access or Home Assistant changes in this release.
+- [x] Verify sources, native archives, both public images and signatures. See [b20 validation](BETA20_VALIDATION.md).
+- [ ] Verify the Store update on a physical installation when separately requested.
+- [x] Defer hardware checks. No TV access or Home Assistant changes in this release.
 
 ## b19 observed native/public gates — handoff closure follows
 

@@ -6,6 +6,8 @@
 - Preserve the standard send action, filters, latest.jpg, optional artwork helper, per-TV mappings and history.
 - Keep the existing background_mode key for scripts using hassio.app_stdin. Leave it on for these scripts. In that mode the app waits for an explicit new_artwork command. The existing owned sensor reports paused with no live caption or image.
 
+[Beta 0.1.0b20](https://github.com/volkue-tech/frame-gallery-ha/releases/tag/v0.1.0b20) passed all five jobs in [GitHub run 52154576843](https://github.com/volkue-tech/frame-gallery-ha/actions/runs/52154576843). Both native validators and both publisher images passed 6,323 tests plus eight separate root checks each. The two public images and workflow signatures were independently verified. [Validation details](https://github.com/volkue-tech/frame-gallery-ha/blob/main/BETA20_VALIDATION.md).
+
 ## 0.1.0b19 (public beta)
 
 Exact [native run 40100876404](https://github.com/volkue-tech/frame-gallery-ha/actions/runs/40100876404) passed all five jobs. Both native validators and both actual publisher images each passed 6,435 production tests with eight root skips plus eight separate root checks. All four exact archives passed independent provenance/byte-hash/content checks; matching public sources, both immutable public-image steady-confirmation/recovery/preview probes and independent source/workflow-bound signatures passed. No physical no-wake guarantee. See [b19 validation](https://github.com/volkue-tech/frame-gallery-ha/blob/main/BETA19_VALIDATION.md).

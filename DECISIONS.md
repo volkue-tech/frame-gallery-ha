@@ -4,6 +4,8 @@
 
 The original Python and Expat revisions are unavailable from the stable branch. Both architectures resolve the same updated packages. Pin Python 3.14.11-r0, its ndbm package, Expat 2.11.0-r0, libffi 3.8.3-r0 and SQLite 3.54.1-r1 in both stages. Retain earlier evidence and add the exact recipes, checked upstream sources and original notices. The base digest and Python wheel locks stay unchanged.
 
+The b20 dependency refresh uses PSF-2.0 for Python and python3-ndbm, MIT for Expat and libffi, and the SQLite blessing for sqlite-libs. See [the verified package and image report](BETA20_VALIDATION.md).
+
 ## D-255 — delivery only in the public app
 
 Supersedes public observer opt-ins through D-252. An HA on edge, a last send or a remembered ID cannot prove what is on screen after sleep. Preserve the existing one-shot and explicit stdin delivery contracts, per-device associations, last-send helpers and previews. Remove automatic observations, revalidation and reconnect from public dispatch. Never turn a saved service start into a send. Preserve the legacy owned sensor as paused for script compatibility.

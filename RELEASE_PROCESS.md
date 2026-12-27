@@ -1,5 +1,9 @@
 # Releasing a reviewed beta
 
+## b20 delivery-only beta
+
+[Beta 0.1.0b20](https://github.com/volkue-tech/frame-gallery-ha/releases/tag/v0.1.0b20) passed all five jobs in [GitHub run 52154576843](https://github.com/volkue-tech/frame-gallery-ha/actions/runs/52154576843). Both native validators and both publisher images passed 6,323 tests plus eight separate root checks each. The two public images and workflow signatures were independently verified. [Validation details](https://github.com/volkue-tech/frame-gallery-ha/blob/main/BETA20_VALIDATION.md).
+
 ## b19 observed native/public gates — handoff closure follows
 
 Exact [native run 40100876404](https://github.com/volkue-tech/frame-gallery-ha/actions/runs/40100876404) passed all five jobs. Both native validators and both actual publisher images each passed 6,435 production tests with eight root skips plus eight separate root checks. All four exact archives passed independent provenance/byte-hash/content checks; matching public sources, both immutable public-image steady-confirmation/recovery/preview probes and independent source/workflow-bound signatures passed. No physical no-wake guarantee.

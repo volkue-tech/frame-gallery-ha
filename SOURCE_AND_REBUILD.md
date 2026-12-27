@@ -19,9 +19,9 @@ and SHA256s. `project-source.tar` contains that clean commit, including this gui
 Dockerfile, dependency locks, profiles, tests, notices and the CMDSIG/rc.init modifications.
 Other entries are **inert upstream source archives**, including:
 
-- `alpine-recipes/`: the 45 exact package recipe directories, with their local
-  patches and build/install controls for the 61 installed Alpine packages;
-- `alpine-sources/`: their 58 upstream files, including external patch files;
+- `alpine-recipes/`: 51 package recipe archives including earlier versions. The b20 images contain 62 Alpine packages.
+  The manifest includes retained recipes and the build and install controls for the current packages.
+- `alpine-sources/`: 64 upstream files including earlier versions and external patches.
 - `python/`: all eleven exact Python source distributions, including the
   `samsungtvws` package and Pillow's LGPL fribidi-shim source;
 - `pillow-native/` and `pillow-bsd/`: native-library sources, libbsd/libmd,

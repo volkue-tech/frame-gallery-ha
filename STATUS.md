@@ -1,12 +1,16 @@
 # Project status
 
+## b20 delivery-only beta
+
+[Beta 0.1.0b20](https://github.com/volkue-tech/frame-gallery-ha/releases/tag/v0.1.0b20) passed all five jobs in [GitHub run 52154576843](https://github.com/volkue-tech/frame-gallery-ha/actions/runs/52154576843). Both native validators and both publisher images passed 6,323 tests plus eight separate root checks each. The two public images and workflow signatures were independently verified. [Validation details](https://github.com/volkue-tech/frame-gallery-ha/blob/main/BETA20_VALIDATION.md).
+
 ## 0.1.0b20 · Delivery and last-sent preview
 
 The public entry no longer dispatches experimental observation or wake recovery.
 The standard send path and legacy command-driven scripts retain their existing
 contracts. The previous current-artwork sensor reports paused in compatibility
 mode. Historical validation results below refer to earlier builds. The release
-requires source, native image and signature checks before Store promotion.
+checks above cover software only.
 
 ## b19 observed native/public gates — handoff closure follows
 
