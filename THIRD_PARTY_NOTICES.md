@@ -147,7 +147,7 @@ Installed unmodified from PyPI and hash-pinned (`frame_gallery/requirements/runt
 
 ### Base image and OS packages
 
-- **Base image:** `ghcr.io/home-assistant/base:3.24-2026.08.0@sha256:93ef607824e3f27e868f11b10938283a98bf880ed57bcf8eaa81c6c2d521f6f5` (Alpine Linux 3.24.1), unmodified. The app adds Alpine's `python3` package, pinned to 3.14.8-r0, with what it needs, but without the pip wheel that Python bundles for `ensurepip` (`pip-26.2.1-py3-none-any.whl`), which the app image removes (D-167); the image holds no wheel.
+- **Base image:** `ghcr.io/home-assistant/base:3.24-2026.08.0@sha256:93ef607824e3f27e868f11b10938283a98bf880ed57bcf8eaa81c6c2d521f6f5` (Alpine Linux 3.24.1), unmodified. The app adds Alpine's `python3` package, pinned to 3.14.11-r0, with what it needs, but without the pip wheel that Python bundles for `ensurepip` (`pip-26.3-py3-none-any.whl`), which the app image removes (D-167); the image holds no wheel.
 - **Alpine packages**, read from apk's database in the built image, with apk's licence field; the same on both architectures. The last column says whether the base image brings the package or `python3` adds it.
 
 The licence column is apk's own field. It is not always an SPDX expression: "Public-Domain" (in `tzdata`, `xz`, and `xz-libs`) is apk's notation, not an SPDX identifier.
@@ -181,9 +181,8 @@ The licence column is apk's own field. It is not always an SPDX expression: "Pub
 | `libcom_err` | 1.47.4-r0 | `GPL-2.0-or-later AND LGPL-2.0-or-later AND BSD-3-Clause AND MIT` | base |
 | `libcrypto3` | 3.5.7-r0 | `Apache-2.0` | base |
 | `libcurl` | 8.21.0-r0 | `curl` | base |
-| `libexpat` | 2.8.5-r0 | `MIT` | `python3` |
-| `libexpat` | 2.9.0-r0 | `MIT` | `python3`, pinned b9; previous evidence retained |
-| `libffi` | 3.5.2-r1 | `MIT` | `python3` |
+| `libexpat` | 2.11.0-r0 | `MIT` | `python3` |
+| `libffi` | 3.8.3-r0 | `MIT` | `python3` |
 | `libgcc` | 15.2.0-r5 | `GPL-2.0-or-later AND LGPL-2.1-or-later` | base |
 | `libidn2` | 2.3.8-r0 | `GPL-2.0-or-later OR LGPL-3.0-or-later` | base |
 | `libncursesw` | 6.6_p20260516-r0 | `X11` | base |
@@ -202,13 +201,14 @@ The licence column is apk's own field. It is not always an SPDX expression: "Pub
 | `nghttp2-libs` | 1.69.0-r0 | `MIT` | base |
 | `oniguruma` | 6.9.10-r0 | `BSD-2-Clause` | base |
 | `protobuf-c` | 1.5.2-r2 | `BSD-2-Clause` | base |
-| `pyc` | 3.14.8-r0 | `PSF-2.0` | `python3` |
-| `python3` | 3.14.8-r0 | `PSF-2.0` | `python3` |
-| `python3-pyc` | 3.14.8-r0 | `PSF-2.0` | `python3` |
-| `python3-pycache-pyc0` | 3.14.8-r0 | `PSF-2.0` | `python3` |
+| `pyc` | 3.14.11-r0 | `PSF-2.0` | `python3` |
+| `python3` | 3.14.11-r0 | `PSF-2.0` | `python3` |
+| `python3-ndbm` | 3.14.11-r0 | `PSF-2.0` | `python3` |
+| `python3-pyc` | 3.14.11-r0 | `PSF-2.0` | `python3` |
+| `python3-pycache-pyc0` | 3.14.11-r0 | `PSF-2.0` | `python3` |
 | `readline` | 8.3.3-r1 | `GPL-3.0-or-later` | base |
 | `scanelf` | 1.3.9-r1 | `GPL-2.0-only` | base |
-| `sqlite-libs` | 3.53.4-r0 | `blessing` | `python3` |
+| `sqlite-libs` | 3.54.1-r1 | `blessing` | `python3` |
 | `ssl_client` | 1.37.0-r31 | `GPL-2.0-only` | base |
 | `tzdata` | 2026c-r0 | `Public-Domain` | base |
 | `userspace-rcu` | 0.15.3-r0 | `LGPL-2.1-or-later` | base |

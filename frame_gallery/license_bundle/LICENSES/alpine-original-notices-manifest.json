@@ -3,6 +3,30 @@
   "scope": "original archive-member notices and selected recipe evidence; not exhaustive source-file applicability or legal clearance",
   "texts": [
     {
+      "path": "alpine-originals/Python-3.14.11.tar.xz/Python-3.14.11/Doc/copyright.rst",
+      "archive": "Python-3.14.11.tar.xz",
+      "member": "Python-3.14.11/Doc/copyright.rst",
+      "bytes": 446,
+      "sha256": "f2c1d094466270ed41fc4dd2904d91b34d58cbb5033403b2de5cc153aba8e608",
+      "archive_sha256": "700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335"
+    },
+    {
+      "path": "alpine-originals/Python-3.14.11.tar.xz/Python-3.14.11/Doc/license.rst",
+      "archive": "Python-3.14.11.tar.xz",
+      "member": "Python-3.14.11/Doc/license.rst",
+      "bytes": 60039,
+      "sha256": "8a7329b25131f64b2bea284155f0824876b1af9f4a2f970e6335751d97dfa6dd",
+      "archive_sha256": "700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335"
+    },
+    {
+      "path": "alpine-originals/Python-3.14.11.tar.xz/Python-3.14.11/LICENSE",
+      "archive": "Python-3.14.11.tar.xz",
+      "member": "Python-3.14.11/LICENSE",
+      "bytes": 13804,
+      "sha256": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231",
+      "archive_sha256": "700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335"
+    },
+    {
       "path": "alpine-originals/Python-3.14.8.tar.xz/Python-3.14.8/Doc/copyright.rst",
       "archive": "Python-3.14.8.tar.xz",
       "member": "Python-3.14.8/Doc/copyright.rst",
@@ -177,6 +201,14 @@
       "bytes": 20459,
       "sha256": "2041b5febdc110151ca3372d01b16b85dda1888e33f3f60fce0f59940eed7d19",
       "archive_sha256": "9f82eaa7002673291629077b80ee005cadfcd49854907a22007fed70b0ef596e"
+    },
+    {
+      "path": "alpine-originals/expat-2.11.0.tar.xz/expat-2.11.0/COPYING",
+      "archive": "expat-2.11.0.tar.xz",
+      "member": "expat-2.11.0/COPYING",
+      "bytes": 1144,
+      "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+      "archive_sha256": "61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa"
     },
     {
       "path": "alpine-originals/expat-2.8.5.tar.xz/expat-2.8.5/COPYING",
@@ -467,6 +499,22 @@
       "archive_sha256": "f3a3082a23b37c293a4fcd1053147b371f2ff91fa7ea1b2a52e335676bac82dc"
     },
     {
+      "path": "alpine-originals/libffi-3.8.3.tar.gz/libffi-3.8.3/LICENSE",
+      "archive": "libffi-3.8.3.tar.gz",
+      "member": "libffi-3.8.3/LICENSE",
+      "bytes": 1132,
+      "sha256": "17b64dc60f3b6897a60f971e288b973f655c2edcdf08b25f3c3dd5549857881c",
+      "archive_sha256": "ec4eced49619165c5a18a66b00a0a501250e74eb1b0e7b6547c8beabf95a98e2"
+    },
+    {
+      "path": "alpine-originals/libffi-3.8.3.tar.gz/libffi-3.8.3/LICENSE-BUILDTOOLS",
+      "archive": "libffi-3.8.3.tar.gz",
+      "member": "libffi-3.8.3/LICENSE-BUILDTOOLS",
+      "bytes": 18698,
+      "sha256": "e67978cd18816c0cb7d29aaaacde7b7447402c2fb321a051698890a8eaedda94",
+      "archive_sha256": "ec4eced49619165c5a18a66b00a0a501250e74eb1b0e7b6547c8beabf95a98e2"
+    },
+    {
       "path": "alpine-originals/libidn2-2.3.8.tar.gz/libidn2-2.3.8/COPYING",
       "archive": "libidn2-2.3.8.tar.gz",
       "member": "libidn2-2.3.8/COPYING",
@@ -699,12 +747,36 @@
       "archive_sha256": "0e9483900e92cd5de8fd48d16bf9200145a61f7fd5be542a5ac81d8a9516eb9c"
     },
     {
+      "path": "alpine-originals/sqlite-autoconf-3540100.tar.gz/sqlite-autoconf-3540100/autosetup/LICENSE",
+      "archive": "sqlite-autoconf-3540100.tar.gz",
+      "member": "sqlite-autoconf-3540100/autosetup/LICENSE",
+      "bytes": 1737,
+      "sha256": "679b9208e67df09977456d1d2ae4d885b9badf02c47b45a28cf95ee27c14cb18",
+      "archive_sha256": "926ef8d3eab93fbf6e06011901273eec076b25594a4e1cdadd50c987f4f6d64e"
+    },
+    {
+      "path": "alpine-originals/sqlite-autoconf-3540100.tar.gz/sqlite-autoconf-3540100/tea/license.terms",
+      "archive": "sqlite-autoconf-3540100.tar.gz",
+      "member": "sqlite-autoconf-3540100/tea/license.terms",
+      "bytes": 257,
+      "sha256": "66e056b6e8687f32af30d5187611b98b12a8f46f07aaf62f43585f276e8f0ac9",
+      "archive_sha256": "926ef8d3eab93fbf6e06011901273eec076b25594a4e1cdadd50c987f4f6d64e"
+    },
+    {
       "path": "alpine-originals/sqlite-src-3530400.zip/sqlite-src-3530400/LICENSE.md",
       "archive": "sqlite-src-3530400.zip",
       "member": "sqlite-src-3530400/LICENSE.md",
       "bytes": 3850,
       "sha256": "ee6af51062b30d532991face5164136ae6f84e265ecf8abe89dc69dac45ca1e7",
       "archive_sha256": "d18fa15aec74d8c17e1463f861095adc01b5ad190256acb4f91d22f0368d232b"
+    },
+    {
+      "path": "alpine-originals/sqlite-src-3540100.zip/sqlite-src-3540100/LICENSE.md",
+      "archive": "sqlite-src-3540100.zip",
+      "member": "sqlite-src-3540100/LICENSE.md",
+      "bytes": 3850,
+      "sha256": "ee6af51062b30d532991face5164136ae6f84e265ecf8abe89dc69dac45ca1e7",
+      "archive_sha256": "387e7f6cad4797b17848c07d453dc6606917bb356a6cfe5a3abafd38c240c71b"
     },
     {
       "path": "alpine-originals/tzcode2026c.tar.gz/LICENSE",

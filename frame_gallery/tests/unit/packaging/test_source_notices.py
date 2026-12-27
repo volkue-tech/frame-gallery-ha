@@ -91,7 +91,7 @@ def test_alpine_original_notices_match_source_manifest_and_retained_bytes() -> N
     archives = {row["filename"]: row for row in sources["sources"] + sources["recipes"]}
     assert manifest["schema"] == 1
     texts = manifest["texts"]
-    assert len(texts) == 112  # b9 retains Expat 2.9.0 and the previous 2.8.5 notice
+    assert len(texts) == 121  # b20 includes original and superseded package notices
     assert len({row["path"] for row in texts}) == len(texts)
     for row in texts:
         path = LICENSES / row["path"]
@@ -114,6 +114,7 @@ def test_alpine_subsidiary_notice_and_recipe_evidence_is_not_missing() -> None:
         "libidn2-2.3.8/COPYING.unicode",
         "gcc-15.2.0/COPYING.RUNTIME",
         "sqlite-src-3530400/LICENSE.md",
+        "sqlite-src-3540100/LICENSE.md",
         "ca-certificates-20260611/certdata.txt",
         "posixtz-0.5/posixtz.c",
         "userspace-rcu-0.15.3/LICENSES/LicenseRef-Boehm-GC.txt",

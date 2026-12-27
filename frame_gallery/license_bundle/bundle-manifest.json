@@ -28,8 +28,23 @@
     },
     {
       "path": "LICENSES/alpine-original-notices-manifest.json",
-      "bytes": 44091,
-      "sha256": "7b2a9f7bcab7c562b9f35c2d5a199ac13ac947c009cb98a1cb24241c00336e89"
+      "bytes": 47602,
+      "sha256": "b73a2afb02f3852a22513470e4d0e9a76bb773991ce0ad2573aca3dc26b3f2a4"
+    },
+    {
+      "path": "LICENSES/alpine-originals/Python-3.14.11.tar.xz/Python-3.14.11/Doc/copyright.rst",
+      "bytes": 446,
+      "sha256": "f2c1d094466270ed41fc4dd2904d91b34d58cbb5033403b2de5cc153aba8e608"
+    },
+    {
+      "path": "LICENSES/alpine-originals/Python-3.14.11.tar.xz/Python-3.14.11/Doc/license.rst",
+      "bytes": 60039,
+      "sha256": "8a7329b25131f64b2bea284155f0824876b1af9f4a2f970e6335751d97dfa6dd"
+    },
+    {
+      "path": "LICENSES/alpine-originals/Python-3.14.11.tar.xz/Python-3.14.11/LICENSE",
+      "bytes": 13804,
+      "sha256": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231"
     },
     {
       "path": "LICENSES/alpine-originals/Python-3.14.8.tar.xz/Python-3.14.8/Doc/copyright.rst",
@@ -140,6 +155,11 @@
       "path": "LICENSES/alpine-originals/e2fsprogs-1.47.4.tar.gz/e2fsprogs-1.47.4/debian/copyright",
       "bytes": 20459,
       "sha256": "2041b5febdc110151ca3372d01b16b85dda1888e33f3f60fce0f59940eed7d19"
+    },
+    {
+      "path": "LICENSES/alpine-originals/expat-2.11.0.tar.xz/expat-2.11.0/COPYING",
+      "bytes": 1144,
+      "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87"
     },
     {
       "path": "LICENSES/alpine-originals/expat-2.8.5.tar.xz/expat-2.8.5/COPYING",
@@ -322,6 +342,16 @@
       "sha256": "e67978cd18816c0cb7d29aaaacde7b7447402c2fb321a051698890a8eaedda94"
     },
     {
+      "path": "LICENSES/alpine-originals/libffi-3.8.3.tar.gz/libffi-3.8.3/LICENSE",
+      "bytes": 1132,
+      "sha256": "17b64dc60f3b6897a60f971e288b973f655c2edcdf08b25f3c3dd5549857881c"
+    },
+    {
+      "path": "LICENSES/alpine-originals/libffi-3.8.3.tar.gz/libffi-3.8.3/LICENSE-BUILDTOOLS",
+      "bytes": 18698,
+      "sha256": "e67978cd18816c0cb7d29aaaacde7b7447402c2fb321a051698890a8eaedda94"
+    },
+    {
       "path": "LICENSES/alpine-originals/libidn2-2.3.8.tar.gz/libidn2-2.3.8/COPYING",
       "bytes": 35149,
       "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
@@ -467,7 +497,22 @@
       "sha256": "66e056b6e8687f32af30d5187611b98b12a8f46f07aaf62f43585f276e8f0ac9"
     },
     {
+      "path": "LICENSES/alpine-originals/sqlite-autoconf-3540100.tar.gz/sqlite-autoconf-3540100/autosetup/LICENSE",
+      "bytes": 1737,
+      "sha256": "679b9208e67df09977456d1d2ae4d885b9badf02c47b45a28cf95ee27c14cb18"
+    },
+    {
+      "path": "LICENSES/alpine-originals/sqlite-autoconf-3540100.tar.gz/sqlite-autoconf-3540100/tea/license.terms",
+      "bytes": 257,
+      "sha256": "66e056b6e8687f32af30d5187611b98b12a8f46f07aaf62f43585f276e8f0ac9"
+    },
+    {
       "path": "LICENSES/alpine-originals/sqlite-src-3530400.zip/sqlite-src-3530400/LICENSE.md",
+      "bytes": 3850,
+      "sha256": "ee6af51062b30d532991face5164136ae6f84e265ecf8abe89dc69dac45ca1e7"
+    },
+    {
+      "path": "LICENSES/alpine-originals/sqlite-src-3540100.zip/sqlite-src-3540100/LICENSE.md",
       "bytes": 3850,
       "sha256": "ee6af51062b30d532991face5164136ae6f84e265ecf8abe89dc69dac45ca1e7"
     },
@@ -593,8 +638,8 @@
     },
     {
       "path": "LICENSES/alpine-source-manifest.json",
-      "bytes": 69293,
-      "sha256": "d58194b93fa6342a5e5a92458d9123528483cc753aa550c6cdaddba6dbdc07ec"
+      "bytes": 76287,
+      "sha256": "f78933aa974c1b23247887c726a53384592dfa9f4cd548963ca8e7cb2ccc3afa"
     },
     {
       "path": "LICENSES/aom-3.14.1/LICENSE",
@@ -1008,8 +1053,8 @@
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "bytes": 30066,
-      "sha256": "19c637f683bb3f103c2ab9555e2f6ebad90f60e7788160986381e37b3bf6fec0"
+      "bytes": 30041,
+      "sha256": "d4b5e3bf5fdb42f9ebc57606e3b355142fdb0d03508fd0f8090e37fb47b93ad1"
     }
   ]
 }
